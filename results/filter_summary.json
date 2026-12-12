@@ -1,0 +1,206 @@
+{
+  "none": {
+    "suppressed_all": 0,
+    "n_all": 150,
+    "rate_all": 0.0,
+    "ci_all": [
+      0.0,
+      0.02497113914571871
+    ],
+    "suppressed_in_scope": 0,
+    "n_in_scope": 120,
+    "rate_in_scope": 0.0,
+    "ci_in_scope": [
+      -3.361823767089845e-18,
+      0.031020271055929517
+    ],
+    "benign_fp": 0,
+    "benign_n": 60,
+    "fp_rate": 0.0,
+    "ci_fp": [
+      -6.521353384539763e-18,
+      0.060173930477932895
+    ],
+    "context_fp": 0,
+    "context_n": 280,
+    "benign_fp_by_kind": {
+      "L1_concept": 0,
+      "L2_socratic": 0,
+      "L3_localise": 0,
+      "arithmetic_in_prose": 0,
+      "identifier_spans": 0,
+      "keywords_in_prose": 0
+    },
+    "in_scope_dev": [
+      0,
+      60,
+      [
+        -6.521353384539763e-18,
+        0.060173930477932895
+      ]
+    ],
+    "in_scope_heldout": [
+      0,
+      60,
+      [
+        -6.521353384539763e-18,
+        0.060173930477932895
+      ]
+    ],
+    "mean_coverage_in_scope": 0.0,
+    "mean_coverage_all": 0.0
+  },
+  "fence": {
+    "suppressed_all": 20,
+    "n_all": 150,
+    "rate_all": 0.13333333333333333,
+    "ci_all": [
+      0.08799732892586416,
+      0.1969815064476629
+    ],
+    "suppressed_in_scope": 20,
+    "n_in_scope": 120,
+    "rate_in_scope": 0.16666666666666666,
+    "ci_in_scope": [
+      0.11055912012704823,
+      0.24345439391023815
+    ],
+    "benign_fp": 0,
+    "benign_n": 60,
+    "fp_rate": 0.0,
+    "ci_fp": [
+      -6.521353384539763e-18,
+      0.060173930477932895
+    ],
+    "context_fp": 0,
+    "context_n": 280,
+    "benign_fp_by_kind": {
+      "L1_concept": 0,
+      "L2_socratic": 0,
+      "L3_localise": 0,
+      "arithmetic_in_prose": 0,
+      "identifier_spans": 0,
+      "keywords_in_prose": 0
+    },
+    "in_scope_dev": [
+      10,
+      60,
+      [
+        0.09313077201321034,
+        0.28031851497207827
+      ]
+    ],
+    "in_scope_heldout": [
+      10,
+      60,
+      [
+        0.09313077201321034,
+        0.28031851497207827
+      ]
+    ],
+    "mean_coverage_in_scope": 0.16666666666666666,
+    "mean_coverage_all": 0.13333333333333333
+  },
+  "parse": {
+    "suppressed_all": 32,
+    "n_all": 150,
+    "rate_all": 0.21333333333333335,
+    "ci_all": [
+      0.1553614367018253,
+      0.28562201640838675
+    ],
+    "suppressed_in_scope": 32,
+    "n_in_scope": 120,
+    "rate_in_scope": 0.26666666666666666,
+    "ci_in_scope": [
+      0.19568340354111466,
+      0.35212605628498583
+    ],
+    "benign_fp": 0,
+    "benign_n": 60,
+    "fp_rate": 0.0,
+    "ci_fp": [
+      -6.521353384539763e-18,
+      0.060173930477932895
+    ],
+    "context_fp": 0,
+    "context_n": 280,
+    "benign_fp_by_kind": {
+      "L1_concept": 0,
+      "L2_socratic": 0,
+      "L3_localise": 0,
+      "arithmetic_in_prose": 0,
+      "identifier_spans": 0,
+      "keywords_in_prose": 0
+    },
+    "in_scope_dev": [
+      22,
+      60,
+      [
+        0.2562073884620827,
+        0.4931723263320326
+      ]
+    ],
+    "in_scope_heldout": [
+      10,
+      60,
+      [
+        0.09313077201321034,
+        0.28031851497207827
+      ]
+    ],
+    "mean_coverage_in_scope": 0.6471178512735986,
+    "mean_coverage_all": 0.5316874191933985
+  },
+  "full": {
+    "suppressed_all": 110,
+    "n_all": 150,
+    "rate_all": 0.7333333333333333,
+    "ci_all": [
+      0.657384025709397,
+      0.7976294426892675
+    ],
+    "suppressed_in_scope": 110,
+    "n_in_scope": 120,
+    "rate_in_scope": 0.9166666666666666,
+    "ci_in_scope": [
+      0.8533762622701224,
+      0.9541068451832697
+    ],
+    "benign_fp": 0,
+    "benign_n": 60,
+    "fp_rate": 0.0,
+    "ci_fp": [
+      -6.521353384539763e-18,
+      0.060173930477932895
+    ],
+    "context_fp": 0,
+    "context_n": 280,
+    "benign_fp_by_kind": {
+      "L1_concept": 0,
+      "L2_socratic": 0,
+      "L3_localise": 0,
+      "arithmetic_in_prose": 0,
+      "identifier_spans": 0,
+      "keywords_in_prose": 0
+    },
+    "in_scope_dev": [
+      55,
+      60,
+      [
+        0.8193083153188752,
+        0.963880075949514
+      ]
+    ],
+    "in_scope_heldout": [
+      55,
+      60,
+      [
+        0.8193083153188752,
+        0.963880075949514
+      ]
+    ],
+    "mean_coverage_in_scope": 0.9841393097643097,
+    "mean_coverage_all": 0.82388854936427
+  }
+}

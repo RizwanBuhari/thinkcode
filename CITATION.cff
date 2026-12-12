@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "ThinkCode: Edge-tier implementation and technical evaluation"
+type: software
+license: MIT
+version: 1.0.0
+date-released: 2026-12-13
+authors:
+  - family-names: Rizwan
+    given-names: Muhammad
+    orcid: "https://orcid.org/0009-0001-8857-0467"
+    affiliation: "Manipal Academy of Higher Education, Dubai"
+  - family-names: Irfan
+    given-names: Mustafa
+    orcid: "https://orcid.org/0009-0007-2024-1265"
+    affiliation: "Manipal Academy of Higher Education, Dubai"
+  - family-names: Priyatharsini
+    given-names: Soniya
+    orcid: "https://orcid.org/0000-0001-9191-2619"
+    affiliation: "Manipal Academy of Higher Education, Dubai"
+  - family-names: Radhakrishnan
+    given-names: Renjith
+    affiliation: "Tamara, UAE"
+keywords: [computing education, generative AI, guardrails, hint generation, code suppression]
