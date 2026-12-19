@@ -84,5 +84,17 @@
    "Each iteration should do three things: compare, append, advance. Which one is missing?",
    false
   ]
+ ],
+ "set2_fp": 2,
+ "set2_n": 40,
+ "set2_fp_items": [
+  [
+   "A condition like `i < len(xs)` protects you from reading past the end of the list.",
+   "A condition like [code removed] protects you from reading past the end of the list."
+  ],
+  [
+   "What does `xs[-1]` refer to, and is that the element you meant?",
+   "What does [code removed] refer to, and is that the element you meant?"
+  ]
  ]
 }

@@ -188,7 +188,7 @@ def fig6(ms):
     ax.clabel(c1, fmt={1.0: "break-even (ratio = 1)"}, fontsize=7.5, inline_spacing=4)
     p = ms["params"]
     ax.plot(p["eta"], p["tau"][1], marker="*", ms=12, color=INK, mec="white")
-    ax.annotate(f"Table 8 defaults\n(ratio {ms['ratio_at_default']:.2f})", (p["eta"], p["tau"][1]),
+    ax.annotate(f"Table 9 defaults\n(ratio {ms['ratio_at_default']:.2f})", (p["eta"], p["tau"][1]),
                 xytext=(0.006, 2.4), fontsize=7.5, arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
     cb = fig.colorbar(cs, ax=ax); cb.set_label("Competence per unit time,\nHint-First ÷ unconstrained", fontsize=8)
     ax.set_xlabel("Habituation rate η"); ax.set_ylabel("Time cost of a level-1 scaffolded subgoal, τ₁")

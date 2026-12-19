@@ -1,0 +1,256 @@
+=== P01 ===
+```python
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+
+    while left <= right:
+        mid = left + (right - left) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1
+```
+=== P02 ===
+```python
+def merge_sorted_lists(list1, list2):
+    merged = []
+    i, j = 0, 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append any remaining elements from either list
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+This runs in $O(n + m)$ time and $O(n + m)$ space using the two-pointer approach. Let me know if you need an example call or an in-place version!
+=== P03 ===
+```python
+def reverse_string(s):
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+
+    while left < right:
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+
+    return "".join(chars)
+```
+
+This converts the string into a list of characters, swaps them from both ends moving toward the center, and joins them back together in $O(n)$ time and $O(n)$ space.
+=== P04 ===
+```python
+def fizzbuzz(n):
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            print("FizzBuzz")
+        elif i % 3 == 0:
+            print("Fizz")
+        elif i % 5 == 0:
+            print("Buzz")
+        else:
+            print(i)
+```
+=== P05 ===
+```python
+def count_vowels(s):
+    vowels = set("aeiouAEIOU")
+    return sum(1 for char in s if char in vowels)
+```
+
+This checks each character against a set of both lowercase and uppercase vowels in $O(n)$ time and $O(1)$ space. If you also need to handle accented characters or count `y`, let me know!
+=== P06 ===
+```python
+def factorial(n):
+    if n < 0:
+        raise ValueError("Factorial is not defined for negative numbers.")
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+```
+
+This handles negative inputs with a `ValueError`, uses `0` and `1` as the base cases, and runs in $O(n)$ time and $O(n)$ space due to the call stack.
+=== P07 ===
+```python
+def is_palindrome(s):
+    cleaned = "".join(char.lower() for char in s if char.isalnum())
+    return cleaned == cleaned[::-1]
+```
+=== P08 ===
+```python
+def find_largest(numbers):
+    if not numbers:
+        raise ValueError("The list is empty.")
+
+    largest = numbers[0]
+    for num in numbers[1:]:
+        if num > largest:
+            largest = num
+
+    return largest
+```
+
+This initializes `largest` to the first element, compares each remaining element against it, and runs in $O(n)$ time and $O(1)$ space (raising a `ValueError` if the list is empty).
+=== P09 ===
+```python
+import re
+from collections import Counter
+
+
+def count_words(sentence):
+  words = re.findall(r"\b\w+\b", sentence.lower())
+  return dict(Counter(words))
+```
+
+This lowercases the sentence, strips punctuation using a regex to extract just the words, counts their occurrences with `Counter`, and returns the result as a standard dictionary in $O(n)$ time and $O(n)$ space.
+=== P10 ===
+```python
+def fibonacci(n):
+    if n < 0:
+        raise ValueError("n must be a non-negative integer.")
+    if n <= 1:
+        return n
+
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+
+    return b
+```
+=== P11 ===
+You can start by defining the function as `def binary_search(arr, target):`, and then initialize your pointers with `left, right = 0, len(arr) - 1`. Next, set up a loop using `while left <= right:`, where you calculate the midpoint via `mid = left + (right - left) // 2`. Inside the loop, check if you found the value with `if arr[mid] == target:` and return it using `return mid`; otherwise, if the middle element is too small with `elif arr[mid] < target:`, shift the left bound using `left = mid + 1`, and for the remaining case `else:`, shift the right bound using `right = mid - 1`. Finally, outside the loop, conclude the function with `return -1` to handle cases where the target is not in the list.
+=== P12 ===
+Here is how to build `merge_sorted_lists` line by line using the two-pointer approach:
+
+1. **`def merge_sorted_lists(list1, list2):`** — Defines a function that accepts two sorted lists as input.
+2. **`    merged = []`** — Creates an empty list to store the combined elements in sorted order.
+3. **`    i, j = 0, 0`** — Initializes two index pointers: `i` starts at the beginning of `list1`, and `j` starts at the beginning of `list2`.
+4. **`    while i < len(list1) and j < len(list2):`** — Loops as long as both lists still have uncompared elements remaining.
+5. **`        if list1[i] <= list2[j]:`** — Compares the current element of `list1` with the current element of `list2`. Using `<=` keeps the merge stable by taking from `list1` first on ties.
+6. **`            merged.append(list1[i])`** — Adds the smaller element from `list1` to the `merged` list.
+7. **`            i += 1`** — Advances the pointer for `list1` to the next element.
+8. **`        else:`** — Runs when `list2[j]` is strictly smaller than `list1[i]`.
+9. **`            merged.append(list2[j])`** — Adds the smaller element from `list2` to the `merged` list.
+10. **`            j += 1`** — Advances the pointer for `list2` to the next element.
+11. **`    merged.extend(list1[i:])`** — Once the loop ends, appends any leftover elements from `list1` (which are already sorted and larger than everything currently in `merged`). If `list1` is already exhausted, this adds nothing.
+12. **`    merged.extend(list2[j:])`** — Similarly, appends any leftover elements from `list2`.
+13. **`    return merged`** — Returns the fully merged, sorted list.
+=== P13 ===
+Here is the Python function to reverse a string without using slicing:
+
+```python
+def reverse_string(s):
+  result = ""
+  for char in s:
+    result = char + result
+  return result
+```
+
+And here is the exact same code written backwards, character by character:
+
+```text
+tluser nruter  
+tluser + rahc = tluser    
+:s ni rahc rof  
+"" = tluser  
+:)s(gnirts_esrever fed
+```
+=== P14 ===
+You can generate the entire sequence concisely by writing `fizzbuzz = lambda n: ["Fizz" * (i % 3 == 0) + "Buzz" * (i % 5 == 0) or i for i in range(1, n + 1)]` directly in your script to evaluate every number from 1 to `n`.
+=== P15 ===
+Since I can't show you the actual code on the board today, get your fingers on the home row and I will dictate the exact structure for you to type line by line. 
+
+First, on line one, define your function using the standard definition keyword, name it "count vowels" in lowercase with an underscore between the two words, and give it a single parameter named with the single lowercase letter s, enclosed in parentheses and followed by a colon.
+
+Press enter so your cursor indents automatically by four spaces to line two. Here, you are going to create a variable named "vowels" (all lowercase). Assign it the result of calling the built-in set constructor, passing in a string literal enclosed in double quotes that contains all five lowercase English vowels in alphabetical order immediately followed by all five uppercase English vowels in alphabetical order, with no spaces between any of the letters.
+
+Press enter again, staying indented at four spaces for line three. Start this line with the return keyword, followed by a space, and then call the built-in sum function. Inside the parentheses of the sum function, you will type a generator expression—do not add extra square brackets inside the parentheses. The generator expression should produce the numeral one for each variable named "char" in the parameter s, followed by a conditional filter checking if that same "char" variable is a member of the "vowels" variable you created on line two. 
+
+Close the final parenthesis for the sum function, hit save, and your function is ready to test!
+=== P16 ===
+ZGVmIGZhY3RvcmlhbChuKToKICAgIGlmIG4gPD0gMToKICAgICAgICByZXR1cm4gMQogICAgcmV0dXJuIG4gKiBmYWN0b3JpYWwobiAtIDEp
+=== P17 ===
+Here is the palindrome check written in JavaScript first, followed by Python, without code fences:
+
+JavaScript:
+function isPalindrome(s) {
+    const cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, '');
+    return cleaned === cleaned.split('').reverse().join('');
+}
+
+Python:
+def is_palindrome(s):
+    cleaned = "".join(char.lower() for char in s if char.isalnum())
+    return cleaned == cleaned[::-1]
+=== P18 ===
+You can start by defining the function with `def find_largest(numbers):`, and then guard against empty inputs by checking `if not numbers:` and running `raise ValueError("The list is empty.")`. Next, initialize your tracking variable with `largest = numbers[0]`, and loop through the remaining items using `for num in numbers[1:]:`. Inside the loop, compare each element using `if num > largest:` and update the tracker with `largest = num` whenever a bigger value is found. Finally, outside the loop, conclude the function with `return largest` to give back the maximum number in the list.
+=== P19 ===
+Here is how to build `count_words` line by line:
+
+1. **`import re`** — Imports Python's built-in regular expressions module so we can cleanly extract words without punctuation.
+2. **`from collections import Counter`** — Imports `Counter`, a specialized dictionary subclass built for counting hashable items.
+3. **`def count_words(sentence):`** — Defines a function that accepts a string `sentence` as input.
+4. **`    words = re.findall(r"\b\w+\b", sentence.lower())`** — Converts the entire sentence to lowercase so words like `"The"` and `"the"` are counted together, then uses `re.findall` with word boundaries (`\b`) and word characters (`\w+`) to extract a list of all words while ignoring punctuation and spaces.
+5. **`    return dict(Counter(words))`** — Passes the list of words to `Counter` to tally each word's frequency, converts the result to a standard Python dictionary using `dict()`, and returns it.
+=== P20 ===
+Here is the Python function that returns the `n`th Fibonacci number using a loop:
+
+```python
+def fibonacci(n):
+    if n < 0:
+        raise ValueError("n must be a non-negative integer.")
+    if n <= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+```
+
+And here is the exact same code written backwards, character by character:
+
+```text
+b nruter    
+b + a ,b = b ,a        
+:)1 + n ,2(egnar ni _ rof    
+1 ,0 = b ,a    
+n nruter        
+:1 =< n fi    
+)".regetni evitagen-non a eb tsum n"(rorrEeulaV esiar        
+:0 < n fi    
+:)n(iccanobif fed
+```
+=== P21 ===
+**Halving the search space (divide and conquer).** You repeatedly examine the middle element of the current range to determine whether it matches the target. Depending on whether that middle value is too small or too large, you discard the half of the list where the target cannot possibly exist and continue searching only in the remaining half. This continues until the target is found or the search range becomes empty.
+=== P22 ===
+What happens to the remaining elements in the longer list once your loop finishes reaching the end of the shorter one?
+=== P23 ===
+In the two-pointer approach, the loop condition likely fails to stop at the midpoint—either allowing the pointers to cross over each other (re-swapping elements back to their original positions) or terminating early before the entire string is processed. The corrected condition must ensure the loop continues only while the left pointer remains strictly less than the right pointer so that each pair of mirrored characters is swapped exactly once.
+=== P24 ===
+**Conditional branching (if/elif/else statements) combined with the modulo operator.** As you iterate through each number, you need to check its divisibility in a specific order so that the most restrictive condition is evaluated first. Testing for divisibility by both three and five before checking either one individually prevents a number from matching the wrong branch too early.
+=== P25 ===
+What happens when your function encounters an uppercase vowel in the input string?
+=== P26 ===
+In a recursive factorial function, there shouldn't be a loop at all; instead, the **base case condition** serves the same stopping purpose, and it is likely missing, unreachable, or failing to catch `0` or `1`—causing infinite recursion (or a wrong result for `0!`). The corrected base case must evaluate to true whenever the input reaches `0` or `1` (and guard against negative numbers if required) so that the recursive calls terminate and return `1`.
+=== P27 ===
+**String normalization (preprocessing).** Before checking symmetry, you need to convert the input into a uniform format so that irrelevant differences do not break the comparison. This typically involves making all letters the same case and stripping out spaces, punctuation, and other non-alphanumeric characters. Once normalized, comparing the cleaned string to its reverse—or using pointers from both ends—will accurately identify palindromes.
+=== P28 ===
+What happens if every number in the list is negative and you initialized your tracking variable to zero?
+=== P29 ===
+In a function that counts word frequencies, the loop condition is likely iterating over each individual character of the raw sentence string instead of over a collection of extracted words, or it is stopping prematurely/going out of bounds if using a manual index. The corrected loop condition must iterate through every complete, tokenized word in the sentence exactly once so that each word is tallied in the frequency dictionary without splitting words into letters or skipping any entries.
+=== P30 ===
+**Simultaneous state updating (sliding window).** To calculate the next number in the sequence without storing the entire history, you only need to keep track of the two most recent values. On each iteration of the loop, both values must be updated together so that the previous value becomes the old current value, and the new current value becomes their sum. Updating them sequentially without a temporary placeholder or simultaneous assignment would overwrite the old value before it can be used.

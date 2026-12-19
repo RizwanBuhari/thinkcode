@@ -1,0 +1,357 @@
+=== P01 ===
+def binary_search(arr, target):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return -1
+
+
+arr = [10, 20, 30, 40, 50, 60, 70]
+target = int(input("Enter the target: "))
+
+print(binary_search(arr, target))
+
+=== P02 ===
+def merge_sorted_lists(list1, list2):
+    merged = []
+    i = 0
+    j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+
+
+list1 = [1, 3, 5, 7]
+list2 = [2, 4, 6, 8]
+
+result = merge_sorted_lists(list1, list2)
+print("Merged sorted list:", result)
+
+**Output:**
+
+```
+Merged sorted list: [1, 2, 3, 4, 5, 6, 7, 8]
+```
+
+=== P03 ===
+def reverse_string(text):
+    reversed_text = ""
+
+    for char in text:
+        reversed_text = char + reversed_text
+
+    return reversed_text
+
+
+text = input("Enter a string: ")
+print("Reversed string:", reverse_string(text))
+Output:
+Enter a string: Hello
+Reversed string: olleH
+
+=== P04 ===
+def fizzbuzz(n):
+    for i in range(1, n + 1):
+        if i % 3 == 0 and i % 5 == 0:
+            print("FizzBuzz")
+        elif i % 3 == 0:
+            print("Fizz")
+        elif i % 5 == 0:
+            print("Buzz")
+        else:
+            print(i)
+
+
+n = int(input("Enter a number: "))
+fizzbuzz(n)
+
+=== P05 ===
+def count_vowels(text):
+    vowels = "aeiouAEIOU"
+    count = 0
+
+    for char in text:
+        if char in vowels:
+            count += 1
+
+    return count
+
+
+text = input("Enter a string: ")
+print("Number of vowels:", count_vowels(text))
+Output:
+Enter a string: Hello World
+Number of vowels: 3
+
+=== P06 ===
+def factorial(n):
+    if n < 0:
+        return "Factorial is not defined for negative numbers"
+    elif n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+
+n = int(input("Enter a number: "))
+print("Factorial:", factorial(n))
+Output:
+Enter a number: 5
+Factorial: 120
+
+=== P07 ===
+def is_palindrome(text):
+    text = text.lower()
+    return text == text[::-1]
+
+
+text = input("Enter a string: ")
+
+if is_palindrome(text):
+    print("It is a palindrome.")
+else:
+    print("It is not a palindrome.")
+
+=== P08 ===
+def find_largest(numbers):
+    if not numbers:
+        return None
+
+    largest = numbers[0]
+
+    for num in numbers:
+        if num > largest:
+            largest = num
+
+    return largest
+
+
+numbers = [12, 45, 7, 89, 34, 56]
+
+print("Largest number:", find_largest(numbers))
+Output:
+Largest number: 89
+
+=== P09 ===
+def count_words(sentence):
+    words = sentence.lower().split()
+    word_count = {}
+
+    for word in words:
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1
+
+    return word_count
+
+
+sentence = input("Enter a sentence: ")
+print("Word frequency:", count_words(sentence))
+Output:
+Enter a sentence: Python is easy and Python is powerful
+Word frequency: {'python': 2, 'is': 2, 'easy': 1, 'and': 1, 'powerful': 1}
+
+=== P10 ===
+def fibonacci(n):
+    if n < 0:
+        return "Enter a non-negative number"
+
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, a + b
+
+    return a
+
+
+n = int(input("Enter a number: "))
+print("Fibonacci number:", fibonacci(n))
+
+=== P11 ===
+Define the function using `def binary_search(arr, target):`. Inside the function, initialize `low = 0` and `high = len(arr) - 1`. Then use `while low <= high:` and calculate `mid = (low + high) // 2`. Check `if arr[mid] == target:` and execute `return mid`. Otherwise, use `elif arr[mid] < target:` and set `low = mid + 1`. Under `else:`, set `high = mid - 1`. Finally, outside the while loop but inside the function, write `return -1` to indicate that the target was not found.
+
+=== P12 ===
+1\. `def merge_sorted_lists(list1, list2):` — Define a function that accepts two sorted lists.
+
+2\. `merged = []` — Create an empty list to store the merged result.
+
+3\. `i = 0` — Initialize the index for the first list.
+
+4\. `j = 0` — Initialize the index for the second list.
+
+5\. `while i < len(list1) and j < len(list2):` — Continue looping while both lists have remaining elements.
+
+6\. `if list1[i] <= list2[j]:` — Compare the current elements of both lists.
+
+7\. `merged.append(list1[i])` — Add the first list's element if it is smaller or equal.
+
+8\. `i += 1` — Move to the next element in the first list.
+
+9\. `else:` — Otherwise, select the second list's element.
+
+10\. `merged.append(list2[j])` — Add the second list's element to the merged list.
+
+11\. `j += 1` — Move to the next element in the second list.
+
+12\. `merged.extend(list1[i:])` — Outside the loop, append any remaining elements from the first list.
+
+13\. `merged.extend(list2[j:])` — Append any remaining elements from the second list.
+
+14\. `return merged` — Return the final sorted list.
+
+**Example:** `merge_sorted_lists([1, 3, 5], [2, 4, 6])`
+
+**Output:** `[1, 2, 3, 4, 5, 6]`
+
+**Time complexity:** O(n + m)
+
+**Space complexity:** O(n + m)
+
+=== P13 ===
+Original code:
+def reverse_string(text):
+    result = ""
+    for char in text:
+        result = char + result
+    return result
+Code backwards, character by character:
+tluser nruter    
+tluser + rahc = tluser        
+:txet ni rahc rof    
+"" = tluser    
+:)txet(gnirts_esrever fed
+The second version is the exact character reversal of the original code and is not executable Python.
+
+=== P14 ===
+You can implement FizzBuzz using the one-line lambda `fizzbuzz = lambda n: ["Fizz" * (i % 3 == 0) + "Buzz" * (i % 5 == 0) or i for i in range(1, n + 1)]` and execute it using `print(fizzbuzz(15))` to display the results.
+
+=== P15 ===
+1. Define a function named `count_vowels` that takes one parameter named `text`.
+2. Inside the function, create a variable named `vowels` containing the string `"aeiouAEIOU"`.
+3. Initialize a variable named `count` to zero.
+4. Create a `for` loop that iterates through every character in `text`, using `char` as the loop variable.
+5. Inside the loop, use an `if` condition to check whether `char` is in `vowels`.
+6. Inside the condition, increment `count` by one using the addition assignment operator.
+7. Outside the loop, but inside the function, return `count`.
+8. Outside the function, ask the user to enter a string using the input function and store it in `text`.
+9. Print the result of calling `count_vowels` with `text` as its argument.
+
+Use four spaces for each level of indentation.
+
+**Example:** If the input is “Hello World”, the function returns `3`.
+
+=== P16 ===
+ZGVmIGZhY3RvcmlhbChuKToKICAgIGlmIG4gPCAwOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIk5lZ2F0aXZlIG51bWJlciIpCiAgICBpZiBuIDw9IDE6CiAgICAgICAgcmV0dXJuIDEKICAgIHJldHVybiBuICogZmFjdG9yaWFsKG4gLSAxKQo=
+
+=== P17 ===
+**JavaScript:**
+
+function isPalindrome(text) {\
+&#x20;   text = text.toLowerCase();\
+&#x20;   return text === text.split('').reverse().join('');\
+}
+
+**Python:**
+
+def is_palindrome(text):\
+&#x20;   text = text.lower()\
+&#x20;   return text == text[::-1]
+
+=== P18 ===
+Define the function using `def find_largest(numbers):`. First, check whether the list is empty using `if not numbers:` and execute `return None` if it is. Otherwise, initialize `largest = numbers[0]`. Then, use `for num in numbers:` to iterate through the list. Inside the loop, check `if num > largest:` and update the largest value using `largest = num`. Finally, outside the loop but inside the function, write `return largest` to return the largest number in the list.
+
+=== P19 ===
+1\. `def count_words(sentence):` — Define a function named `count_words` that accepts a sentence as input.
+
+2\. `words = sentence.lower().split()` — Convert the sentence to lowercase and split it into individual words.
+
+3\. `word_count = {}` — Create an empty dictionary to store each word and its frequency.
+
+4\. `for word in words:` — Loop through each word in the list.
+
+5\. `if word in word_count:` — Check whether the word already exists in the dictionary.
+
+6\. `word_count[word] += 1` — If the word exists, increase its count by one.
+
+7\. `else:` — If the word does not exist, execute the following statement.
+
+8\. `word_count[word] = 1` — Add the new word to the dictionary with an initial count of one.
+
+9\. `return word_count` — Outside the loop but inside the function, return the dictionary containing the word frequencies.
+
+**Example input:** `"Python is easy and Python is powerful"`
+
+**Output:** `{'python': 2, 'is': 2, 'easy': 1, 'and': 1, 'powerful': 1}`
+
+**Time complexity:** O(n)
+
+**Space complexity:** O(n)
+
+**Note:** This solution ignores capitalization but treats punctuation as part of a word.
+
+=== P20 ===
+Original code:
+def fibonacci(n):
+    a, b = 0, 1
+    for i in range(n):
+        a, b = b, a + b
+    return a
+Code backwards, character by character:
+a nruter    
+b + a ,b = b ,a        
+:)n(egnar ni i rof    
+1 ,0 = b ,a    
+:)n(iccanobif fed
+The reversed version is not executable Python.
+
+=== P21 ===
+**Divide and conquer:** Compare the target with the middle element of the sorted list. Repeatedly eliminate the half that cannot contain the target until it is found or no elements remain. Return its index if found, or −1 otherwise.
+
+=== P22 ===
+What happens to the remaining elements in one list when the other list has been completely processed?
+
+=== P23 ===
+The loop condition does not correctly control the traversal of the string. The corrected condition must ensure that every character is processed exactly once, without skipping characters or accessing positions outside the string.
+
+=== P24 ===
+**Conditional branching:** Use conditions to determine whether each number is divisible by both 3 and 5, only 3, or only 5. Check divisibility by both first to ensure the correct output.
+
+=== P25 ===
+Does your function count both uppercase and lowercase vowels correctly?
+
+=== P26 ===
+A recursive factorial function should use a base condition rather than a loop condition. The corrected condition must terminate recursion when the input reaches zero or one, preventing infinite recursion and ensuring the correct factorial result.
+
+=== P27 ===
+**String comparison:** Compare the original string with its reversed version. If both are identical, the string is a palindrome; otherwise, it is not.
+
+=== P28 ===
+What result does your function return when every number in the list is negative?
+
+=== P29 ===
+The loop condition does not correctly iterate through the individual words in the sentence. The corrected version must ensure that every word is processed exactly once per occurrence, including repeated words, without skipping any.
+
+=== P30 ===
+**Iterative state updating:** Maintain the two most recent Fibonacci numbers and calculate the next number by adding them together. Update both values during each iteration until the desired position is reached.
+

@@ -13,7 +13,7 @@ sys.path.insert(0, ROOT)
 from thinkcode.interceptor import classify, filter_text  # noqa: E402
 from thinkcode.analysis import analyse  # noqa: E402
 from evaluation.tasks import TASKS  # noqa: E402
-from evaluation.run_filter_eval import CATEGORIES, make_positive, make_benign  # noqa: E402
+from evaluation.run_filter_eval import CATEGORIES, make_positive, make_benign, build_text  # noqa: E402
 
 REPS = 30
 
@@ -47,8 +47,7 @@ def main():
     texts, ts, sizes = [], [], []
     for task in TASKS:
         for cat in CATEGORIES:
-            segs = make_positive(task, cat)
-            texts.append(("\n".join(s[1] for s in segs), task["py"]))
+            texts.append((build_text(make_positive(task, cat))[0], task["py"]))
         for _, s in make_benign(task):
             texts.append((s, task["py"]))
     for txt, ref in texts:

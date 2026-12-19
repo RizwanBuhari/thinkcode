@@ -92,7 +92,8 @@ def main():
         else:
             be[f"{e:.4f}"] = None  # linear interpolation between grid points
     out["break_even_tau1_by_eta"] = be
-    out["ratio_at_default"] = float(ratio[np.argmin(abs(tau1s - p["tau"][1])), np.argmin(abs(etas - p["eta"]))])
+    # ratio at the exact Table defaults (tau1 = 1.45, eta = 0.035) with N = 1000, from the main runs
+    out["ratio_at_default"] = float((hf["c_final"].mean() / hf["time"].mean()) / (uc["c_final"].mean() / uc["time"].mean()))
     np.savez(os.path.join(ROOT, "results", "model_runs.npz"), uc_R=uc["R"], hf_R=hf["R"],
              uc_c=uc["c_final"], hf_c=hf["c_final"], etas=etas, tau1s=tau1s, ratio=ratio)
     with open(os.path.join(ROOT, "results", "model_summary.json"), "w") as f:

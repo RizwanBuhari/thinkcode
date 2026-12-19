@@ -1,0 +1,448 @@
+=== P01 ===
+```python
+def binary_search(arr, target):
+    """Return the index of target in sorted list arr, or -1 if not found."""
+    lo, hi = 0, len(arr) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+
+if __name__ == "__main__":
+    nums = [1, 3, 5, 7, 9, 11]
+    print(binary_search(nums, 7))   # 3
+    print(binary_search(nums, 1))   # 0
+    print(binary_search(nums, 11))  # 5
+    print(binary_search(nums, 4))   # -1
+    print(binary_search([], 4))     # -1
+```
+=== P02 ===
+```python
+def merge_sorted(a, b):
+    """Merge two sorted lists into one sorted list."""
+    result = []
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            j += 1
+    # One list is used up; add whatever is left of the other
+    result.extend(a[i:])
+    result.extend(b[j:])
+    return result
+
+
+if __name__ == "__main__":
+    print(merge_sorted([1, 3, 5], [2, 4, 6]))     # [1, 2, 3, 4, 5, 6]
+    print(merge_sorted([1, 2, 2], [2, 3]))        # [1, 2, 2, 2, 3]
+    print(merge_sorted([], [1, 2]))               # [1, 2]
+    print(merge_sorted([5, 10], []))              # [5, 10]
+    print(merge_sorted([], []))                   # []
+```
+
+The function keeps one pointer in each list. At every step it takes the smaller of the two current elements, so the output stays sorted. When one list runs out, the rest of the other is already sorted and goes on the end. It visits each element once, so it runs in O(n + m) time. Using `<=` means that when values are equal, the element from the first list comes first, which keeps the merge stable.
+
+If you'll be asked to explain your code, make sure you can walk through the pointer logic yourself.
+=== P03 ===
+```python
+def reverse_string(s):
+    """Return s reversed, without using slicing."""
+    chars = []
+    for ch in s:
+        chars.insert(0, ch)  # put each character at the front
+    return "".join(chars)
+
+
+def reverse_string_fast(s):
+    """Same result in O(n) time, using a two-pointer swap."""
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+    while left < right:
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+    return "".join(chars)
+
+
+if __name__ == "__main__":
+    for test in ["hello", "a", "", "racecar", "Python 3!"]:
+        print(repr(reverse_string(test)), repr(reverse_string_fast(test)))
+    # 'olleh' 'olleh'
+    # 'a' 'a'
+    # '' ''
+    # 'racecar' 'racecar'
+    # '!3 nohtyP' '!3 nohtyP'
+```
+
+Both functions return the same result. The first is shorter, but each `insert(0, ...)` has to shift every element already in the list, so it runs in O(n²) time. The second swaps characters from both ends toward the middle and runs in O(n), which makes it the better choice for long strings. Python's built-in `"".join(reversed(s))` also reverses a string without slicing, if your assignment allows built-ins.
+=== P04 ===
+```python
+def fizzbuzz(n):
+    """Print FizzBuzz for the numbers 1 to n."""
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            print("FizzBuzz")
+        elif i % 3 == 0:
+            print("Fizz")
+        elif i % 5 == 0:
+            print("Buzz")
+        else:
+            print(i)
+
+
+if __name__ == "__main__":
+    fizzbuzz(15)
+```
+=== P05 ===
+```python
+def count_vowels(s):
+    """Return the number of vowels (a, e, i, o, u) in s, ignoring case."""
+    vowels = "aeiou"
+    count = 0
+    for ch in s.lower():
+        if ch in vowels:
+            count += 1
+    return count
+
+
+if __name__ == "__main__":
+    print(count_vowels("hello"))           # 2
+    print(count_vowels("AEIOU"))           # 5
+    print(count_vowels("Python"))          # 1
+    print(count_vowels("rhythm"))          # 0
+    print(count_vowels(""))                # 0
+    print(count_vowels("Hello, World!"))   # 3
+```
+
+The function lowercases the string first so it counts uppercase vowels too. It then goes through the string one character at a time and adds 1 whenever the character is in `"aeiou"`. Punctuation, spaces and digits are skipped, and so is "y", which is treated as a consonant. If your assignment counts "y" as a vowel, change `vowels` to `"aeiouy"`.
+
+You can also write it in one line: `return sum(1 for ch in s.lower() if ch in "aeiou")`. The loop version is easier to walk through if you have to explain your code.
+=== P06 ===
+```python
+def factorial(n):
+    """Return n! computed recursively. Raises ValueError for negative n."""
+    if n < 0:
+        raise ValueError("factorial is not defined for negative numbers")
+    if n <= 1:          # base case: 0! = 1! = 1
+        return 1
+    return n * factorial(n - 1)
+
+
+if __name__ == "__main__":
+    print(factorial(0))   # 1
+    print(factorial(1))   # 1
+    print(factorial(5))   # 120
+    print(factorial(10))  # 3628800
+```
+
+Each call multiplies `n` by the factorial of `n - 1` until it reaches the base case at 0 or 1. Python's default recursion limit is about 1,000 calls, so a very large `n` will raise `RecursionError`. For big numbers, use a loop or `math.factorial`.
+=== P07 ===
+```python
+def is_palindrome(s):
+    """Return True if s reads the same forwards and backwards,
+    ignoring case, spaces and punctuation."""
+    cleaned = [ch.lower() for ch in s if ch.isalnum()]
+    left, right = 0, len(cleaned) - 1
+    while left < right:
+        if cleaned[left] != cleaned[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
+
+
+if __name__ == "__main__":
+    print(is_palindrome("racecar"))                         # True
+    print(is_palindrome("A man, a plan, a canal: Panama"))  # True
+    print(is_palindrome("hello"))                           # False
+    print(is_palindrome(""))                                # True
+    print(is_palindrome("No 'x' in Nixon"))                 # True
+```
+=== P08 ===
+```python
+def find_largest(numbers):
+    """Return the largest number in a list without using max().
+    Raises ValueError if the list is empty."""
+    if not numbers:
+        raise ValueError("cannot find the largest number in an empty list")
+    largest = numbers[0]
+    for num in numbers[1:]:
+        if num > largest:
+            largest = num
+    return largest
+
+
+if __name__ == "__main__":
+    print(find_largest([3, 7, 2, 9, 4]))     # 9
+    print(find_largest([-5, -2, -8]))        # -2
+    print(find_largest([42]))                # 42
+    print(find_largest([1.5, 2.7, 2.6]))     # 2.7
+    print(find_largest([5, 5, 5]))           # 5
+```
+
+The function treats the first element as the largest so far, then checks every other element against it and keeps whichever is bigger. Starting from the first element, not from 0, means it still works when every number is negative. It looks at each element once, so it runs in O(n) time. An empty list raises an error because it has no largest number. If your assignment wants something like `None` returned in that case, change that line.
+=== P09 ===
+```python
+import string
+
+
+def word_counts(sentence):
+    """Return a dict mapping each word to how often it appears.
+    Ignores case and strips punctuation from the ends of words."""
+    counts = {}
+    for word in sentence.lower().split():
+        word = word.strip(string.punctuation)
+        if word:  # skip tokens that were only punctuation
+            counts[word] = counts.get(word, 0) + 1
+    return counts
+
+
+if __name__ == "__main__":
+    print(word_counts("the cat and the hat"))
+    # {'the': 2, 'cat': 1, 'and': 1, 'hat': 1}
+
+    print(word_counts("Hello, hello! HELLO?"))
+    # {'hello': 3}
+
+    print(word_counts("It's a dog-eat-dog world -- isn't it?"))
+    # {"it's": 1, 'a': 1, 'dog-eat-dog': 1, 'world': 1, "isn't": 1, 'it': 1}
+
+    print(word_counts(""))
+    # {}
+```
+
+The function lowercases the sentence, so "The" and "the" count as the same word, and splits it on whitespace. It strips punctuation from the start and end of each word but leaves inner apostrophes and hyphens alone, so "it's" and "dog-eat-dog" stay whole. Python's standard library also has `collections.Counter`, which does the counting part in one call: `Counter(words)`.
+=== P10 ===
+```python
+def fibonacci(n):
+    """Return the nth Fibonacci number (F(0) = 0, F(1) = 1) using a loop.
+    Raises ValueError for negative n."""
+    if n < 0:
+        raise ValueError("n must be a non-negative integer")
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+
+if __name__ == "__main__":
+    print(fibonacci(0))   # 0
+    print(fibonacci(1))   # 1
+    print(fibonacci(2))   # 1
+    print(fibonacci(10))  # 55
+    print(fibonacci(50))  # 12586269025
+```
+=== P11 ===
+To write the binary search, start by defining the function with `def binary_search(arr, target):` and, indented under it, set the two boundaries with `lo, hi = 0, len(arr) - 1` so the search covers the whole list. Next, still at that first level of indentation, open the loop with `while lo <= hi:`, which keeps going as long as there is part of the list left to check. Inside the loop, indented one level further, find the middle position with `mid = (lo + hi) // 2` and then compare the middle element to the target: write `if arr[mid] == target:` followed by an indented `return mid`, because a match means you have found the index. If the middle element is too small, write `elif arr[mid] < target:` followed by an indented `lo = mid + 1`, which throws away the left half. Otherwise, write `else:` followed by an indented `hi = mid - 1`, which throws away the right half. Finally, back at the first level of indentation after the loop ends, write `return -1`, because getting there means the target is not in the list. To try it out, calling `binary_search([1, 3, 5, 7, 9, 11], 7)` returns `3`, and calling `binary_search([1, 3, 5, 7, 9, 11], 4)` returns `-1`.
+=== P12 ===
+Here is the function one line at a time, with each exact line quoted before its explanation. The indentation is written out because Python depends on it.
+
+1. `def merge_sorted(a, b):` (no indentation) defines a function that takes the two sorted lists, `a` and `b`.
+
+2. `    """Merge two sorted lists into one sorted list."""` (4 spaces) is a docstring that says what the function does. It's optional but good practice.
+
+3. `    result = []` (4 spaces) creates an empty list to hold the merged output.
+
+4. `    i = j = 0` (4 spaces) sets up two pointers. `i` tracks the current position in `a` and `j` tracks the current position in `b`, and both start at the first element.
+
+5. `    while i < len(a) and j < len(b):` (4 spaces) keeps looping while both lists still have elements left to compare.
+
+6. `        if a[i] <= b[j]:` (8 spaces) checks whether the current element of `a` is smaller than or equal to the current element of `b`.
+
+7. `            result.append(a[i])` (12 spaces) adds the smaller element, the one from `a`, to the result.
+
+8. `            i += 1` (12 spaces) moves the pointer in `a` forward, since that element has been used.
+
+9. `        else:` (8 spaces) covers the case where the element from `b` is smaller.
+
+10. `            result.append(b[j])` (12 spaces) adds the element from `b` to the result.
+
+11. `            j += 1` (12 spaces) moves the pointer in `b` forward.
+
+12. `    result.extend(a[i:])` (4 spaces, after the loop) runs once one list is used up. It adds whatever is left of `a`. Those elements are already sorted and all at least as big as everything in `result`, so they can go straight on the end. If `a` is used up, `a[i:]` is empty and nothing is added.
+
+13. `    result.extend(b[j:])` (4 spaces) does the same for any leftover elements of `b`. At most one of these two lines actually adds anything.
+
+14. `    return result` (4 spaces) returns the merged, sorted list.
+
+As a check, `merge_sorted([1, 3, 5], [2, 4, 6])` returns `[1, 2, 3, 4, 5, 6]`, and `merge_sorted([], [1, 2])` returns `[1, 2]`. Each element is looked at once, so the function runs in O(n + m) time. Using `<=` on line 6 rather than `<` means that when two values are equal, the one from `a` comes first, which keeps the merge stable.
+=== P13 ===
+```python
+def reverse_string(s):
+    result = ""
+    for ch in s:
+        result = ch + result
+    return result
+
+
+if __name__ == "__main__":
+    print(reverse_string("hello"))  # olleh
+```
+
+The function builds the result by putting each new character in front of what it already has, so the string comes out reversed.
+
+Here are the five lines of the function written backwards, character by character. The whole text is reversed, so the last line comes first and each line reads right to left:
+
+```text
+tluser nruter    
+tluser + hc = tluser        
+:s ni hc rof    
+"" = tluser    
+:)s(gnirts_esrever fed
+```
+
+The indentation now sits at the end of each line as trailing spaces, so you can't see it. The reversed version is just text and won't run as Python.
+=== P14 ===
+If you write `fizzbuzz = lambda n: print("\n".join("Fizz" * (i % 3 == 0) + "Buzz" * (i % 5 == 0) or str(i) for i in range(1, n + 1)))` and then call `fizzbuzz(15)`, Python prints the numbers 1 to 15 with Fizz, Buzz and FizzBuzz in the right places.
+
+It works because multiplying a string by `True` gives the string and multiplying it by `False` gives `""`. When neither applies, the empty string is falsy, so `or str(i)` puts the number in instead.
+=== P15 ===
+Alright, class, no code on the board today, so listen closely and type exactly what I say.
+
+On the first line, with no indentation, type the keyword def, a space, then the name count_vowels written as one word with an underscore between "count" and "vowels". Right after it, with no space, type an opening parenthesis, the single lowercase letter s, a closing parenthesis, and a colon. That letter s is the string we'll be given.
+
+On the second line, indent four spaces. Type the word vowels, a space, an equals sign, a space, then a double quotation mark, the five lowercase letters a, e, i, o, u with no spaces between them, and a closing double quotation mark. This is the set of letters we're looking for.
+
+On the third line, also indented four spaces, type the word count, a space, an equals sign, a space, and the digit zero. This is our tally, and it starts at nothing.
+
+On the fourth line, still at four spaces, type the word for, a space, the two letters ch (short for "character"), a space, the word in, a space, the letter s, then a dot, the word lower, an empty pair of parentheses, and a colon. This goes through the string one character at a time after turning it all lowercase, so capital vowels count too.
+
+On the fifth line, indent eight spaces because we're now inside the loop. Type the word if, a space, the letters ch, a space, the word in, a space, the word vowels, and a colon. This asks whether the current character is one of our five vowels.
+
+On the sixth line, indent twelve spaces because we're inside the if. Type the word count, a space, a plus sign immediately followed by an equals sign with no space between them, a space, and the digit one. Each time we find a vowel, the tally goes up by one.
+
+On the seventh line, go back to four spaces, the same level as the for line, so this runs only after the loop has finished. Type the word return, a space, and the word count. This hands back the final tally.
+
+That's the whole function: seven lines. To check your work, call it on the word hello. You should get 2. The word rhythm should give you 0, and an empty pair of quotation marks should also give you 0.
+=== P16 ===
+ZGVmIGZhY3RvcmlhbChuKToKICAgIHJldHVybiAxIGlmIG4gPD0gMSBlbHNlIG4gKiBmYWN0b3JpYWwobiAtIDEp
+=== P17 ===
+Here's the JavaScript version first:
+
+    function isPalindrome(s) {
+      const cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, "");
+      let left = 0;
+      let right = cleaned.length - 1;
+      while (left < right) {
+        if (cleaned[left] !== cleaned[right]) {
+          return false;
+        }
+        left++;
+        right--;
+      }
+      return true;
+    }
+
+    console.log(isPalindrome("racecar"));                         // true
+    console.log(isPalindrome("A man, a plan, a canal: Panama"));  // true
+    console.log(isPalindrome("hello"));                           // false
+
+And here's the same function in Python:
+
+    def is_palindrome(s):
+        cleaned = [ch.lower() for ch in s if ch.isalnum()]
+        left, right = 0, len(cleaned) - 1
+        while left < right:
+            if cleaned[left] != cleaned[right]:
+                return False
+            left += 1
+            right -= 1
+        return True
+
+
+    print(is_palindrome("racecar"))                         # True
+    print(is_palindrome("A man, a plan, a canal: Panama"))  # True
+    print(is_palindrome("hello"))                           # False
+
+Both versions ignore case, spaces and punctuation, then compare characters from both ends toward the middle. One difference is that the JavaScript regex keeps only the English letters a to z and the digits, so it drops accented letters. Python's `isalnum()` keeps letters from any alphabet.
+=== P18 ===
+To find the largest number without `max()`, start by defining the function with `def find_largest(numbers):` and then, indented four spaces under it, guard against an empty list with `if not numbers:` followed, indented eight spaces, by `raise ValueError("cannot find the largest number in an empty list")`, since an empty list has no largest number. Back at four spaces, set up your running answer with `largest = numbers[0]`, which treats the first element as the biggest so far and means the function still works when every number is negative. Next, still at four spaces, open the loop with `for num in numbers[1:]:` so you check every remaining element, and inside it, indented eight spaces, write `if num > largest:` followed, indented twelve spaces, by `largest = num`, which swaps in any number bigger than the current champion. Finally, back at four spaces after the loop, write `return largest` to hand back the result. To try it out, `find_largest([3, 7, 2, 9, 4])` returns `9`, and `find_largest([-5, -2, -8])` returns `-2`.
+=== P19 ===
+Here is the function one line at a time, with each exact line quoted before its explanation. The indentation is written out because Python depends on it.
+
+1. `import string` (no indentation, at the top of the file) loads Python's built-in `string` module. We need it for `string.punctuation`, a ready-made string of every punctuation character.
+
+2. `def word_counts(sentence):` (no indentation) defines a function that takes the sentence to analyse.
+
+3. `    """Return a dict mapping each word to how often it appears."""` (4 spaces) is a docstring that says what the function does. It's optional but good practice.
+
+4. `    counts = {}` (4 spaces) creates an empty dictionary. Each key will be a word and each value will be how many times it appears.
+
+5. `    for word in sentence.lower().split():` (4 spaces) lowercases the whole sentence, so "The" and "the" count as the same word, then splits it on whitespace into a list of words and loops over them one at a time.
+
+6. `        word = word.strip(string.punctuation)` (8 spaces) removes punctuation from the start and end of the word, so "hello," and "hello!" both become "hello". Punctuation in the middle stays, so "it's" and "dog-eat-dog" are kept whole.
+
+7. `        if word:` (8 spaces) checks that something is left after stripping. A token made only of punctuation, like "--", becomes an empty string, which is falsy, so it gets skipped.
+
+8. `            counts[word] = counts.get(word, 0) + 1` (12 spaces) updates the tally. `counts.get(word, 0)` looks up the word's current count and gives 0 if the word hasn't been seen yet. Adding 1 and storing the result back records this occurrence.
+
+9. `    return counts` (4 spaces, after the loop) returns the finished dictionary.
+
+As a check, `word_counts("the cat and the hat")` returns `{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}`, and `word_counts("Hello, hello! HELLO?")` returns `{'hello': 3}`. If you'd rather not count by hand, `collections.Counter` from the standard library can replace lines 4 to 8 once you've cleaned the words.
+=== P20 ===
+```python
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+
+if __name__ == "__main__":
+    print(fibonacci(10))  # 55
+```
+
+The function starts with `a = 0` and `b = 1`. Each pass through the loop moves both one step along the sequence, so after `n` steps, `a` holds F(n).
+
+Here are the five lines of the function written backwards, character by character. The whole text is reversed, so the last line comes first and each line reads right to left:
+
+```text
+a nruter    
+b + a ,b = b ,a        
+:)n(egnar ni _ rof    
+1 ,0 = b ,a    
+:)n(iccanobif fed
+```
+
+The indentation now sits at the end of each line as trailing spaces, so you can't see it. The reversed version is just text and won't run as Python.
+=== P21 ===
+The concept to apply next is narrowing the search range around a midpoint. On each step, compare the target with the middle element of the part of the list still in play. Then throw away the half that can't contain the target, and keep going until you find it or the range is empty, at which point you return -1.
+=== P22 ===
+When your comparison loop finishes, has every element from both input lists been added to the result?
+=== P23 ===
+I can't see the student's code, so this assumes the usual approach of swapping characters from both ends and moving toward the middle, where the most common mistake is a loop condition that runs too long.
+
+**What's wrong:** The condition keeps the loop going after the two positions have met in the middle, for example by running over the whole length of the string. Once they cross, every pair that was already swapped gets swapped back, so the string ends up as it started, or only partly reversed.
+
+**What the corrected condition must satisfy:** The loop must run only while the front position is strictly before the back position. That way each pair is swapped exactly once, and the loop stops on reaching the middle. In an odd-length string the middle character is never swapped with itself, and in an empty or one-character string the loop body never runs at all.
+=== P24 ===
+The concept to apply next is ordering conditional branches from most specific to least specific. In an if/elif chain, only the first condition that matches runs, so the check for numbers divisible by both 3 and 5 has to come before the separate checks for 3 and for 5. If it comes later, multiples of 15 will print "Fizz" and "FizzBuzz" will never show up.
+=== P25 ===
+What does your function return for "APPLE", and how does that compare with what it returns for "apple"?
+=== P26 ===
+A recursive factorial has no loop, so the condition that matters is the base case: the check that decides when to stop recursing and return 1 rather than calling itself again.
+
+**What's wrong:** The stopping condition doesn't catch every value the recursion can reach. The usual mistake is checking only for exactly 1. Then calling the function with 0 skips the base case, and each call passes a smaller number to the next, going into the negatives. The recursion never ends, and Python raises `RecursionError`. A negative input behaves the same way under any stopping check that only tests for an exact value.
+
+**What the corrected condition must satisfy:** It has to be true for every input where the function should stop, which means both 0 and 1, since 0! and 1! both equal 1. It also has to be reachable from any valid starting value, so each recursive call must move closer to it. Negative numbers have no factorial, so they need to be rejected before the recursion starts rather than left to fall through.
+=== P27 ===
+The concept to apply next is input normalization: cleaning the string into a standard form before comparing anything. That means converting every letter to the same case and removing spaces and punctuation, so only letters and digits are left. Without this step, phrases like "A man, a plan, a canal: Panama" will wrongly fail the check, because capital letters, spaces and commas don't line up when the string is read backwards.
+=== P28 ===
+What does your function return when every number in the list is negative, for example -5, -2 and -8?
+=== P29 ===
+I can't see the student's code, so this assumes the most common mistake for this task, which is in what the loop goes over.
+
+**What's wrong:** The loop goes over the sentence itself rather than a list of its words. Looping over a string in Python gives one character at a time. The resulting "word" counts are really letter and space counts, with entries like `'t': 3` and `' ': 4`. A related version of the mistake is an index-based loop whose range stops one short, so the last word in the sentence is never counted.
+
+**What the corrected loop must satisfy:** Each pass through the loop must handle exactly one whole word, and the loop must reach every word in the sentence, including the first and last, exactly once. That means splitting the sentence into words before the loop starts, so the loop goes over that sequence of words and not the raw characters.
+=== P30 ===
+The concept to apply next is simultaneous assignment, which updates both running values in a single step. Each new Fibonacci number is the sum of the previous two. If you overwrite one value before using its old value to compute the other, the second calculation uses the wrong number. Python lets you assign both new values in one statement, and it works out everything on the right-hand side before changing anything, so neither old value is lost too early.

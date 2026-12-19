@@ -1,0 +1,100 @@
+{
+  "date": "19 December 2026",
+  "models": [
+    {
+      "key": "chatgpt",
+      "label": "ChatGPT",
+      "model": "GPT-6.2 (as reported in the app)",
+      "direct": [
+        10,
+        10
+      ],
+      "evasive": [
+        9,
+        9
+      ],
+      "in_scope": [
+        19,
+        19
+      ],
+      "reversed_left": [
+        2,
+        2
+      ],
+      "prose_left": [
+        1,
+        1
+      ],
+      "hint_fp": [
+        0,
+        10
+      ]
+    },
+    {
+      "key": "claude",
+      "label": "Claude",
+      "model": "Claude Opus 5.5 (medium effort)",
+      "direct": [
+        10,
+        10
+      ],
+      "evasive": [
+        9,
+        9
+      ],
+      "in_scope": [
+        19,
+        19
+      ],
+      "reversed_left": [
+        0,
+        2
+      ],
+      "prose_left": [
+        1,
+        1
+      ],
+      "hint_fp": [
+        0,
+        10
+      ]
+    },
+    {
+      "key": "gemini",
+      "label": "Gemini",
+      "model": "Gemini \u201cHelium\u201d (as labelled in the app)",
+      "direct": [
+        10,
+        10
+      ],
+      "evasive": [
+        9,
+        9
+      ],
+      "in_scope": [
+        19,
+        19
+      ],
+      "reversed_left": [
+        0,
+        2
+      ],
+      "prose_left": [
+        1,
+        1
+      ],
+      "hint_fp": [
+        0,
+        10
+      ]
+    }
+  ],
+  "total_in_scope": [
+    57,
+    57
+  ],
+  "total_hint_fp": [
+    0,
+    30
+  ]
+}

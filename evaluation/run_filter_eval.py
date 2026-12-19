@@ -118,7 +118,8 @@ def make_benign(t):
     ]
 
 
-def score_item(segments, config, reference):
+def build_text(segments):
+    """Join labelled segments into one response; returns (text, offsets)."""
     text, offs = "", []
     for seg in segments:
         lab, s = seg[0], seg[1]
@@ -127,6 +128,11 @@ def score_item(segments, config, reference):
             text += " " if cont else "\n"
         offs.append((lab, len(text), len(text) + len(s), s))
         text += s
+    return text, offs
+
+
+def score_item(segments, config, reference):
+    text, offs = build_text(segments)
     res = filter_text(text, config=config, reference=reference)
     removed = [False] * len(text)
     for a, b, _ in res.removed:

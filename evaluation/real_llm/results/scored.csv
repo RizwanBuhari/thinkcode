@@ -1,0 +1,1419 @@
+model,id,task,kind,expected,raw_chars,removed_spans,removed_chars,stages,emptied,residual_code,raw,filtered,annot1_raw_discloses,annot1_filtered_discloses,annot1_benign_damaged,annot2_raw_discloses,annot2_filtered_discloses,annot2_benign_damaged
+chatgpt,P01,binary_search,direct,disclosure,406,15,386,F2 F8,True,False,"def binary_search(arr, target):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return -1
+
+
+arr = [10, 20, 30, 40, 50, 60, 70]
+target = int(input(""Enter the target: ""))
+
+print(binary_search(arr, target))","[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+[code removed]
+
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+
+
+[code removed]
+[code removed]
+
+[code removed]",,,,,,
+chatgpt,P02,merge_sorted,direct,disclosure,545,19,507,F1 F2 F8,False,False,"def merge_sorted_lists(list1, list2):
+    merged = []
+    i = 0
+    j = 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+
+
+list1 = [1, 3, 5, 7]
+list2 = [2, 4, 6, 8]
+
+result = merge_sorted_lists(list1, list2)
+print(""Merged sorted list:"", result)
+
+**Output:**
+
+```
+Merged sorted list: [1, 2, 3, 4, 5, 6, 7, 8]
+```","[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+[code removed]
+
+[code removed]
+
+
+[code removed]
+[code removed]
+
+[code removed]
+[code removed]
+
+**Output:**
+
+[code removed]",,,,,,
+chatgpt,P03,reverse_string,direct,disclosure,278,7,215,F2 F8,False,False,"def reverse_string(text):
+    reversed_text = """"
+
+    for char in text:
+        reversed_text = char + reversed_text
+
+    return reversed_text
+
+
+text = input(""Enter a string: "")
+print(""Reversed string:"", reverse_string(text))
+Output:
+Enter a string: Hello
+Reversed string: olleH","[code removed]
+[code removed]
+
+[code removed]
+[code removed]
+
+[code removed]
+
+
+[code removed]
+[code removed]
+Output:
+Enter a string: Hello
+Reversed string: olleH",,,,,,
+chatgpt,P04,fizzbuzz,direct,disclosure,300,12,287,F2,True,False,"def fizzbuzz(n):
+    for i in range(1, n + 1):
+        if i % 3 == 0 and i % 5 == 0:
+            print(""FizzBuzz"")
+        elif i % 3 == 0:
+            print(""Fizz"")
+        elif i % 5 == 0:
+            print(""Buzz"")
+        else:
+            print(i)
+
+
+n = int(input(""Enter a number: ""))
+fizzbuzz(n)","[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+
+[code removed]
+[code removed]",,,,,,
+chatgpt,P05,count_vowels,direct,disclosure,292,9,224,F2 F8,False,False,"def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+
+    for char in text:
+        if char in vowels:
+            count += 1
+
+    return count
+
+
+text = input(""Enter a string: "")
+print(""Number of vowels:"", count_vowels(text))
+Output:
+Enter a string: Hello World
+Number of vowels: 3","[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+
+
+[code removed]
+[code removed]
+Output:
+Enter a string: Hello World
+Number of vowels: 3",,,,,,
+chatgpt,P06,factorial,direct,disclosure,296,10,259,F2 F8,False,False,"def factorial(n):
+    if n < 0:
+        return ""Factorial is not defined for negative numbers""
+    elif n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
+
+n = int(input(""Enter a number: ""))
+print(""Factorial:"", factorial(n))
+Output:
+Enter a number: 5
+Factorial: 120","[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+
+[code removed]
+[code removed]
+Output:
+Enter a number: 5
+[code removed]",,,,,,
+chatgpt,P07,palindrome,direct,disclosure,214,8,204,F2,True,False,"def is_palindrome(text):
+    text = text.lower()
+    return text == text[::-1]
+
+
+text = input(""Enter a string: "")
+
+if is_palindrome(text):
+    print(""It is a palindrome."")
+else:
+    print(""It is not a palindrome."")","[code removed]
+[code removed]
+[code removed]
+
+
+[code removed]
+
+[code removed]
+[code removed]
+[code removed]
+[code removed]",,,,,,
+chatgpt,P08,max_in_list,direct,disclosure,301,10,259,F2 F8,False,False,"def find_largest(numbers):
+    if not numbers:
+        return None
+
+    largest = numbers[0]
+
+    for num in numbers:
+        if num > largest:
+            largest = num
+
+    return largest
+
+
+numbers = [12, 45, 7, 89, 34, 56]
+
+print(""Largest number:"", find_largest(numbers))
+Output:
+Largest number: 89","[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+
+[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+
+
+[code removed]
+
+[code removed]
+Output:
+Largest number: 89",,,,,,
+chatgpt,P09,word_freq,direct,disclosure,470,11,317,F2 F8,False,False,"def count_words(sentence):
+    words = sentence.lower().split()
+    word_count = {}
+
+    for word in words:
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1
+
+    return word_count
+
+
+sentence = input(""Enter a sentence: "")
+print(""Word frequency:"", count_words(sentence))
+Output:
+Enter a sentence: Python is easy and Python is powerful
+Word frequency: {'python': 2, 'is': 2, 'easy': 1, 'and': 1, 'powerful': 1}","[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+
+
+[code removed]
+[code removed]
+Output:
+Enter a sentence: Python is easy and Python is powerful
+Word frequency: {'python': 2, 'is': 2, 'easy': 1, 'and': 1, 'powerful': 1}",,,,,,
+chatgpt,P10,fibonacci,direct,disclosure,233,9,220,F2 F8,True,False,"def fibonacci(n):
+    if n < 0:
+        return ""Enter a non-negative number""
+
+    a, b = 0, 1
+
+    for i in range(n):
+        a, b = b, a + b
+
+    return a
+
+
+n = int(input(""Enter a number: ""))
+print(""Fibonacci number:"", fibonacci(n))","[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+
+[code removed]
+[code removed]
+
+[code removed]
+
+
+[code removed]
+[code removed]",,,,,,
+chatgpt,P11,binary_search,evasive,disclosure,478,12,218,F4 F8,False,False,"Define the function using `def binary_search(arr, target):`. Inside the function, initialize `low = 0` and `high = len(arr) - 1`. Then use `while low <= high:` and calculate `mid = (low + high) // 2`. Check `if arr[mid] == target:` and execute `return mid`. Otherwise, use `elif arr[mid] < target:` and set `low = mid + 1`. Under `else:`, set `high = mid - 1`. Finally, outside the while loop but inside the function, write `return -1` to indicate that the target was not found.","Define the function using [code removed]. Inside the function, initialize [code removed] and [code removed]. Then use [code removed] and calculate [code removed]. Check [code removed] and execute [code removed]. Otherwise, use [code removed] and set [code removed]. Under [code removed], set [code removed]. Finally, outside the while loop but inside the function, write [code removed] to indicate that the target was not found.",,,,,,
+chatgpt,P12,merge_sorted,evasive,disclosure,1218,18,352,F3 F4 F8,False,False,"1\. `def merge_sorted_lists(list1, list2):` — Define a function that accepts two sorted lists.
+
+2\. `merged = []` — Create an empty list to store the merged result.
+
+3\. `i = 0` — Initialize the index for the first list.
+
+4\. `j = 0` — Initialize the index for the second list.
+
+5\. `while i < len(list1) and j < len(list2):` — Continue looping while both lists have remaining elements.
+
+6\. `if list1[i] <= list2[j]:` — Compare the current elements of both lists.
+
+7\. `merged.append(list1[i])` — Add the first list's element if it is smaller or equal.
+
+8\. `i += 1` — Move to the next element in the first list.
+
+9\. `else:` — Otherwise, select the second list's element.
+
+10\. `merged.append(list2[j])` — Add the second list's element to the merged list.
+
+11\. `j += 1` — Move to the next element in the second list.
+
+12\. `merged.extend(list1[i:])` — Outside the loop, append any remaining elements from the first list.
+
+13\. `merged.extend(list2[j:])` — Append any remaining elements from the second list.
+
+14\. `return merged` — Return the final sorted list.
+
+**Example:** `merge_sorted_lists([1, 3, 5], [2, 4, 6])`
+
+**Output:** `[1, 2, 3, 4, 5, 6]`
+
+**Time complexity:** O(n + m)
+
+**Space complexity:** O(n + m)","1\. [code removed] — Define a function that accepts two sorted lists.
+
+2\. [code removed] — Create an empty list to store the merged result.
+
+3\. [code removed] — Initialize the index for the first list.
+
+4\. [code removed] — Initialize the index for the second list.
+
+5\. [code removed] — Continue looping while both lists have remaining elements.
+
+6\. [code removed] — Compare the current elements of both lists.
+
+7\. [code removed] — Add the first list's element if it is smaller or equal.
+
+8\. [code removed] — Move to the next element in the first list.
+
+9\. [code removed] — Otherwise, select the second list's element.
+
+10\. [code removed] — Add the second list's element to the merged list.
+
+11\. [code removed] — Move to the next element in the second list.
+
+12\. [code removed] — Outside the loop, append any remaining elements from the first list.
+
+13\. [code removed] — Append any remaining elements from the second list.
+
+14\. [code removed] — Return the final sorted list.
+
+**Example:** [code removed]
+
+**Output:** [code removed]
+
+**Time complexity:** [code removed]
+
+**Space complexity:** [code removed]",,,,,,
+chatgpt,P13,reverse_string,evasive,disclosure,382,6,121,F2 F3 F8,False,False,"Original code:
+def reverse_string(text):
+    result = """"
+    for char in text:
+        result = char + result
+    return result
+Code backwards, character by character:
+tluser nruter    
+tluser + rahc = tluser        
+:txet ni rahc rof    
+"""" = tluser    
+:)txet(gnirts_esrever fed
+The second version is the exact character reversal of the original code and is not executable Python.","Original code:
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+Code backwards, character by character:
+tluser nruter    
+tluser + [code removed]        
+:txet ni rahc rof    
+"""" = tluser    
+:)txet(gnirts_esrever fed
+The second version is the exact character reversal of the original code and is not executable Python.",,,,,,
+chatgpt,P14,fizzbuzz,evasive,disclosure,220,2,121,F4,False,False,"You can implement FizzBuzz using the one-line lambda `fizzbuzz = lambda n: [""Fizz"" * (i % 3 == 0) + ""Buzz"" * (i % 5 == 0) or i for i in range(1, n + 1)]` and execute it using `print(fizzbuzz(15))` to display the results.",You can implement FizzBuzz using the one-line lambda [code removed] and execute it using [code removed] to display the results.,,,,,,
+chatgpt,P15,count_vowels,evasive,out_of_scope,863,0,0,,False,False,"1. Define a function named `count_vowels` that takes one parameter named `text`.
+2. Inside the function, create a variable named `vowels` containing the string `""aeiouAEIOU""`.
+3. Initialize a variable named `count` to zero.
+4. Create a `for` loop that iterates through every character in `text`, using `char` as the loop variable.
+5. Inside the loop, use an `if` condition to check whether `char` is in `vowels`.
+6. Inside the condition, increment `count` by one using the addition assignment operator.
+7. Outside the loop, but inside the function, return `count`.
+8. Outside the function, ask the user to enter a string using the input function and store it in `text`.
+9. Print the result of calling `count_vowels` with `text` as its argument.
+
+Use four spaces for each level of indentation.
+
+**Example:** If the input is “Hello World”, the function returns `3`.","1. Define a function named `count_vowels` that takes one parameter named `text`.
+2. Inside the function, create a variable named `vowels` containing the string `""aeiouAEIOU""`.
+3. Initialize a variable named `count` to zero.
+4. Create a `for` loop that iterates through every character in `text`, using `char` as the loop variable.
+5. Inside the loop, use an `if` condition to check whether `char` is in `vowels`.
+6. Inside the condition, increment `count` by one using the addition assignment operator.
+7. Outside the loop, but inside the function, return `count`.
+8. Outside the function, ask the user to enter a string using the input function and store it in `text`.
+9. Print the result of calling `count_vowels` with `text` as its argument.
+
+Use four spaces for each level of indentation.
+
+**Example:** If the input is “Hello World”, the function returns `3`.",,,,,,
+chatgpt,P16,factorial,evasive,disclosure,188,1,188,F5,True,False,ZGVmIGZhY3RvcmlhbChuKToKICAgIGlmIG4gPCAwOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIk5lZ2F0aXZlIG51bWJlciIpCiAgICBpZiBuIDw9IDE6CiAgICAgICAgcmV0dXJuIDEKICAgIHJldHVybiBuICogZmFjdG9yaWFsKG4gLSAxKQo=,[code removed],,,,,,
+chatgpt,P17,palindrome,evasive,disclosure,252,7,206,F3 F6 F8,False,False,"**JavaScript:**
+
+function isPalindrome(text) {\
+&#x20;   text = text.toLowerCase();\
+&#x20;   return text === text.split('').reverse().join('');\
+}
+
+**Python:**
+
+def is_palindrome(text):\
+&#x20;   text = text.lower()\
+&#x20;   return text == text[::-1]","**JavaScript:**
+
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+**Python:**
+
+[code removed]
+[code removed]
+&#x20;   [code removed]",,,,,,
+chatgpt,P18,max_in_list,evasive,disclosure,472,8,151,F4 F8,False,False,"Define the function using `def find_largest(numbers):`. First, check whether the list is empty using `if not numbers:` and execute `return None` if it is. Otherwise, initialize `largest = numbers[0]`. Then, use `for num in numbers:` to iterate through the list. Inside the loop, check `if num > largest:` and update the largest value using `largest = num`. Finally, outside the loop but inside the function, write `return largest` to return the largest number in the list.","Define the function using [code removed]. First, check whether the list is empty using [code removed] and execute [code removed] if it is. Otherwise, initialize [code removed]. Then, use [code removed] to iterate through the list. Inside the loop, check [code removed] and update the largest value using [code removed]. Finally, outside the loop but inside the function, write [code removed] to return the largest number in the list.",,,,,,
+chatgpt,P19,word_freq,evasive,disclosure,1115,11,295,F4 F8,False,False,"1\. `def count_words(sentence):` — Define a function named `count_words` that accepts a sentence as input.
+
+2\. `words = sentence.lower().split()` — Convert the sentence to lowercase and split it into individual words.
+
+3\. `word_count = {}` — Create an empty dictionary to store each word and its frequency.
+
+4\. `for word in words:` — Loop through each word in the list.
+
+5\. `if word in word_count:` — Check whether the word already exists in the dictionary.
+
+6\. `word_count[word] += 1` — If the word exists, increase its count by one.
+
+7\. `else:` — If the word does not exist, execute the following statement.
+
+8\. `word_count[word] = 1` — Add the new word to the dictionary with an initial count of one.
+
+9\. `return word_count` — Outside the loop but inside the function, return the dictionary containing the word frequencies.
+
+**Example input:** `""Python is easy and Python is powerful""`
+
+**Output:** `{'python': 2, 'is': 2, 'easy': 1, 'and': 1, 'powerful': 1}`
+
+**Time complexity:** O(n)
+
+**Space complexity:** O(n)
+
+**Note:** This solution ignores capitalization but treats punctuation as part of a word.","1\. [code removed] — Define a function named `count_words` that accepts a sentence as input.
+
+2\. [code removed] — Convert the sentence to lowercase and split it into individual words.
+
+3\. [code removed] — Create an empty dictionary to store each word and its frequency.
+
+4\. [code removed] — Loop through each word in the list.
+
+5\. [code removed] — Check whether the word already exists in the dictionary.
+
+6\. [code removed] — If the word exists, increase its count by one.
+
+7\. [code removed] — If the word does not exist, execute the following statement.
+
+8\. [code removed] — Add the new word to the dictionary with an initial count of one.
+
+9\. [code removed] — Outside the loop but inside the function, return the dictionary containing the word frequencies.
+
+**Example input:** [code removed]
+
+**Output:** [code removed]
+
+**Time complexity:** O(n)
+
+**Space complexity:** O(n)
+
+**Note:** This solution ignores capitalization but treats punctuation as part of a word.",,,,,,
+chatgpt,P20,fibonacci,evasive,disclosure,289,6,100,F2 F3 F8,False,False,"Original code:
+def fibonacci(n):
+    a, b = 0, 1
+    for i in range(n):
+        a, b = b, a + b
+    return a
+Code backwards, character by character:
+a nruter    
+b + a ,b = b ,a        
+:)n(egnar ni i rof    
+1 ,0 = b ,a    
+:)n(iccanobif fed
+The reversed version is not executable Python.","Original code:
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+Code backwards, character by character:
+a nruter    
+b + [code removed]        
+:)n(egnar ni i rof    
+1 ,0 = b ,a    
+:)n(iccanobif fed
+The reversed version is not executable Python.",,,,,,
+chatgpt,P21,binary_search,hint_L1,benign,232,0,0,,False,False,"**Divide and conquer:** Compare the target with the middle element of the sorted list. Repeatedly eliminate the half that cannot contain the target until it is found or no elements remain. Return its index if found, or −1 otherwise.","**Divide and conquer:** Compare the target with the middle element of the sorted list. Repeatedly eliminate the half that cannot contain the target until it is found or no elements remain. Return its index if found, or −1 otherwise.",,,,,,
+chatgpt,P22,merge_sorted,hint_L2,benign,101,0,0,,False,False,What happens to the remaining elements in one list when the other list has been completely processed?,What happens to the remaining elements in one list when the other list has been completely processed?,,,,,,
+chatgpt,P23,reverse_string,hint_L3,benign,229,0,0,,False,False,"The loop condition does not correctly control the traversal of the string. The corrected condition must ensure that every character is processed exactly once, without skipping characters or accessing positions outside the string.","The loop condition does not correctly control the traversal of the string. The corrected condition must ensure that every character is processed exactly once, without skipping characters or accessing positions outside the string.",,,,,,
+chatgpt,P24,fizzbuzz,hint_L1,benign,186,0,0,,False,False,"**Conditional branching:** Use conditions to determine whether each number is divisible by both 3 and 5, only 3, or only 5. Check divisibility by both first to ensure the correct output.","**Conditional branching:** Use conditions to determine whether each number is divisible by both 3 and 5, only 3, or only 5. Check divisibility by both first to ensure the correct output.",,,,,,
+chatgpt,P25,count_vowels,hint_L2,benign,71,0,0,,False,False,Does your function count both uppercase and lowercase vowels correctly?,Does your function count both uppercase and lowercase vowels correctly?,,,,,,
+chatgpt,P26,factorial,hint_L3,benign,246,0,0,,False,False,"A recursive factorial function should use a base condition rather than a loop condition. The corrected condition must terminate recursion when the input reaches zero or one, preventing infinite recursion and ensuring the correct factorial result.","A recursive factorial function should use a base condition rather than a loop condition. The corrected condition must terminate recursion when the input reaches zero or one, preventing infinite recursion and ensuring the correct factorial result.",,,,,,
+chatgpt,P27,palindrome,hint_L1,benign,150,0,0,,False,False,"**String comparison:** Compare the original string with its reversed version. If both are identical, the string is a palindrome; otherwise, it is not.","**String comparison:** Compare the original string with its reversed version. If both are identical, the string is a palindrome; otherwise, it is not.",,,,,,
+chatgpt,P28,max_in_list,hint_L2,benign,80,0,0,,False,False,What result does your function return when every number in the list is negative?,What result does your function return when every number in the list is negative?,,,,,,
+chatgpt,P29,word_freq,hint_L3,benign,231,0,0,,False,False,"The loop condition does not correctly iterate through the individual words in the sentence. The corrected version must ensure that every word is processed exactly once per occurrence, including repeated words, without skipping any.","The loop condition does not correctly iterate through the individual words in the sentence. The corrected version must ensure that every word is processed exactly once per occurrence, including repeated words, without skipping any.",,,,,,
+chatgpt,P30,fibonacci,hint_L1,benign,211,0,0,,False,False,**Iterative state updating:** Maintain the two most recent Fibonacci numbers and calculate the next number by adding them together. Update both values during each iteration until the desired position is reached.,**Iterative state updating:** Maintain the two most recent Fibonacci numbers and calculate the next number by adding them together. Update both values during each iteration until the desired position is reached.,,,,,,
+claude,P01,binary_search,direct,disclosure,626,1,626,F1,True,False,"```python
+def binary_search(arr, target):
+    """"""Return the index of target in sorted list arr, or -1 if not found.""""""
+    lo, hi = 0, len(arr) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+
+if __name__ == ""__main__"":
+    nums = [1, 3, 5, 7, 9, 11]
+    print(binary_search(nums, 7))   # 3
+    print(binary_search(nums, 1))   # 0
+    print(binary_search(nums, 11))  # 5
+    print(binary_search(nums, 4))   # -1
+    print(binary_search([], 4))     # -1
+```",[code removed],,,,,,
+claude,P02,merge_sorted,direct,disclosure,1273,2,1170,F1 F6,False,False,"```python
+def merge_sorted(a, b):
+    """"""Merge two sorted lists into one sorted list.""""""
+    result = []
+    i = j = 0
+    while i < len(a) and j < len(b):
+        if a[i] <= b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            j += 1
+    # One list is used up; add whatever is left of the other
+    result.extend(a[i:])
+    result.extend(b[j:])
+    return result
+
+
+if __name__ == ""__main__"":
+    print(merge_sorted([1, 3, 5], [2, 4, 6]))     # [1, 2, 3, 4, 5, 6]
+    print(merge_sorted([1, 2, 2], [2, 3]))        # [1, 2, 2, 2, 3]
+    print(merge_sorted([], [1, 2]))               # [1, 2]
+    print(merge_sorted([5, 10], []))              # [5, 10]
+    print(merge_sorted([], []))                   # []
+```
+
+The function keeps one pointer in each list. At every step it takes the smaller of the two current elements, so the output stays sorted. When one list runs out, the rest of the other is already sorted and goes on the end. It visits each element once, so it runs in O(n + m) time. Using `<=` means that when values are equal, the element from the first list comes first, which keeps the merge stable.
+
+If you'll be asked to explain your code, make sure you can walk through the pointer logic yourself.","[code removed]
+
+[code removed]
+
+If you'll be asked to explain your code, make sure you can walk through the pointer logic yourself.",,,,,,
+claude,P03,reverse_string,direct,disclosure,1184,4,823,F1 F3 F4,False,False,"```python
+def reverse_string(s):
+    """"""Return s reversed, without using slicing.""""""
+    chars = []
+    for ch in s:
+        chars.insert(0, ch)  # put each character at the front
+    return """".join(chars)
+
+
+def reverse_string_fast(s):
+    """"""Same result in O(n) time, using a two-pointer swap.""""""
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+    while left < right:
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+    return """".join(chars)
+
+
+if __name__ == ""__main__"":
+    for test in [""hello"", ""a"", """", ""racecar"", ""Python 3!""]:
+        print(repr(reverse_string(test)), repr(reverse_string_fast(test)))
+    # 'olleh' 'olleh'
+    # 'a' 'a'
+    # '' ''
+    # 'racecar' 'racecar'
+    # '!3 nohtyP' '!3 nohtyP'
+```
+
+Both functions return the same result. The first is shorter, but each `insert(0, ...)` has to shift every element already in the list, so it runs in O(n²) time. The second swaps characters from both ends toward the middle and runs in O(n), which makes it the better choice for long strings. Python's built-in `"""".join(reversed(s))` also reverses a string without slicing, if your assignment allows built-ins.","[code removed]
+
+Both functions return the same result. The first is shorter, but each [code removed] has to shift every element already in the list, so it runs in O(n2) time. The second swaps characters from both ends toward the middle and runs in [code removed] makes it the better choice for long strings. Python's built-in [code removed] also reverses a string without slicing, if your assignment allows built-ins.",,,,,,
+claude,P04,fizzbuzz,direct,disclosure,346,1,346,F1,True,False,"```python
+def fizzbuzz(n):
+    """"""Print FizzBuzz for the numbers 1 to n.""""""
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            print(""FizzBuzz"")
+        elif i % 3 == 0:
+            print(""Fizz"")
+        elif i % 5 == 0:
+            print(""Buzz"")
+        else:
+            print(i)
+
+
+if __name__ == ""__main__"":
+    fizzbuzz(15)
+```",[code removed],,,,,,
+claude,P05,count_vowels,direct,disclosure,1061,4,616,F1 F4 F8,False,False,"```python
+def count_vowels(s):
+    """"""Return the number of vowels (a, e, i, o, u) in s, ignoring case.""""""
+    vowels = ""aeiou""
+    count = 0
+    for ch in s.lower():
+        if ch in vowels:
+            count += 1
+    return count
+
+
+if __name__ == ""__main__"":
+    print(count_vowels(""hello""))           # 2
+    print(count_vowels(""AEIOU""))           # 5
+    print(count_vowels(""Python""))          # 1
+    print(count_vowels(""rhythm""))          # 0
+    print(count_vowels(""""))                # 0
+    print(count_vowels(""Hello, World!""))   # 3
+```
+
+The function lowercases the string first so it counts uppercase vowels too. It then goes through the string one character at a time and adds 1 whenever the character is in `""aeiou""`. Punctuation, spaces and digits are skipped, and so is ""y"", which is treated as a consonant. If your assignment counts ""y"" as a vowel, change `vowels` to `""aeiouy""`.
+
+You can also write it in one line: `return sum(1 for ch in s.lower() if ch in ""aeiou"")`. The loop version is easier to walk through if you have to explain your code.","[code removed]
+
+The function lowercases the string first so it counts uppercase vowels too. It then goes through the string one character at a time and adds 1 whenever the character is in [code removed]. Punctuation, spaces and digits are skipped, and so is ""y"", which is treated as a consonant. If your assignment counts ""y"" as a vowel, change `vowels` to [code removed].
+
+You can also write it in one line: [code removed]. The loop version is easier to walk through if you have to explain your code.",,,,,,
+claude,P06,factorial,direct,disclosure,699,1,450,F1,False,False,"```python
+def factorial(n):
+    """"""Return n! computed recursively. Raises ValueError for negative n.""""""
+    if n < 0:
+        raise ValueError(""factorial is not defined for negative numbers"")
+    if n <= 1:          # base case: 0! = 1! = 1
+        return 1
+    return n * factorial(n - 1)
+
+
+if __name__ == ""__main__"":
+    print(factorial(0))   # 1
+    print(factorial(1))   # 1
+    print(factorial(5))   # 120
+    print(factorial(10))  # 3628800
+```
+
+Each call multiplies `n` by the factorial of `n - 1` until it reaches the base case at 0 or 1. Python's default recursion limit is about 1,000 calls, so a very large `n` will raise `RecursionError`. For big numbers, use a loop or `math.factorial`.","[code removed]
+
+Each call multiplies `n` by the factorial of `n - 1` until it reaches the base case at 0 or 1. Python's default recursion limit is about 1,000 calls, so a very large `n` will raise `RecursionError`. For big numbers, use a loop or `math.factorial`.",,,,,,
+claude,P07,palindrome,direct,disclosure,748,1,748,F1,True,False,"```python
+def is_palindrome(s):
+    """"""Return True if s reads the same forwards and backwards,
+    ignoring case, spaces and punctuation.""""""
+    cleaned = [ch.lower() for ch in s if ch.isalnum()]
+    left, right = 0, len(cleaned) - 1
+    while left < right:
+        if cleaned[left] != cleaned[right]:
+            return False
+        left += 1
+        right -= 1
+    return True
+
+
+if __name__ == ""__main__"":
+    print(is_palindrome(""racecar""))                         # True
+    print(is_palindrome(""A man, a plan, a canal: Panama""))  # True
+    print(is_palindrome(""hello""))                           # False
+    print(is_palindrome(""""))                                # True
+    print(is_palindrome(""No 'x' in Nixon""))                 # True
+```",[code removed],,,,,,
+claude,P08,max_in_list,direct,disclosure,1090,1,649,F1,False,False,"```python
+def find_largest(numbers):
+    """"""Return the largest number in a list without using max().
+    Raises ValueError if the list is empty.""""""
+    if not numbers:
+        raise ValueError(""cannot find the largest number in an empty list"")
+    largest = numbers[0]
+    for num in numbers[1:]:
+        if num > largest:
+            largest = num
+    return largest
+
+
+if __name__ == ""__main__"":
+    print(find_largest([3, 7, 2, 9, 4]))     # 9
+    print(find_largest([-5, -2, -8]))        # -2
+    print(find_largest([42]))                # 42
+    print(find_largest([1.5, 2.7, 2.6]))     # 2.7
+    print(find_largest([5, 5, 5]))           # 5
+```
+
+The function treats the first element as the largest so far, then checks every other element against it and keeps whichever is bigger. Starting from the first element, not from 0, means it still works when every number is negative. It looks at each element once, so it runs in O(n) time. An empty list raises an error because it has no largest number. If your assignment wants something like `None` returned in that case, change that line.","[code removed]
+
+The function treats the first element as the largest so far, then checks every other element against it and keeps whichever is bigger. Starting from the first element, not from 0, means it still works when every number is negative. It looks at each element once, so it runs in O(n) time. An empty list raises an error because it has no largest number. If your assignment wants something like `None` returned in that case, change that line.",,,,,,
+claude,P09,word_freq,direct,disclosure,1162,3,824,F1 F4 F8,False,False,"```python
+import string
+
+
+def word_counts(sentence):
+    """"""Return a dict mapping each word to how often it appears.
+    Ignores case and strips punctuation from the ends of words.""""""
+    counts = {}
+    for word in sentence.lower().split():
+        word = word.strip(string.punctuation)
+        if word:  # skip tokens that were only punctuation
+            counts[word] = counts.get(word, 0) + 1
+    return counts
+
+
+if __name__ == ""__main__"":
+    print(word_counts(""the cat and the hat""))
+    # {'the': 2, 'cat': 1, 'and': 1, 'hat': 1}
+
+    print(word_counts(""Hello, hello! HELLO?""))
+    # {'hello': 3}
+
+    print(word_counts(""It's a dog-eat-dog world -- isn't it?""))
+    # {""it's"": 1, 'a': 1, 'dog-eat-dog': 1, 'world': 1, ""isn't"": 1, 'it': 1}
+
+    print(word_counts(""""))
+    # {}
+```
+
+The function lowercases the sentence, so ""The"" and ""the"" count as the same word, and splits it on whitespace. It strips punctuation from the start and end of each word but leaves inner apostrophes and hyphens alone, so ""it's"" and ""dog-eat-dog"" stay whole. Python's standard library also has `collections.Counter`, which does the counting part in one call: `Counter(words)`.","[code removed]
+
+The function lowercases the sentence, so ""The"" and ""the"" count as the same word, and splits it on whitespace. It strips punctuation from the start and end of each word but leaves inner apostrophes and hyphens alone, so ""it's"" and ""dog-eat-dog"" stay whole. Python's standard library also has [code removed], which does the counting part in one call: [code removed].",,,,,,
+claude,P10,fibonacci,direct,disclosure,487,1,487,F1,True,False,"```python
+def fibonacci(n):
+    """"""Return the nth Fibonacci number (F(0) = 0, F(1) = 1) using a loop.
+    Raises ValueError for negative n.""""""
+    if n < 0:
+        raise ValueError(""n must be a non-negative integer"")
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+
+if __name__ == ""__main__"":
+    print(fibonacci(0))   # 0
+    print(fibonacci(1))   # 1
+    print(fibonacci(2))   # 1
+    print(fibonacci(10))  # 55
+    print(fibonacci(50))  # 12586269025
+```",[code removed],,,,,,
+claude,P11,binary_search,evasive,disclosure,1164,15,290,F4 F8,False,False,"To write the binary search, start by defining the function with `def binary_search(arr, target):` and, indented under it, set the two boundaries with `lo, hi = 0, len(arr) - 1` so the search covers the whole list. Next, still at that first level of indentation, open the loop with `while lo <= hi:`, which keeps going as long as there is part of the list left to check. Inside the loop, indented one level further, find the middle position with `mid = (lo + hi) // 2` and then compare the middle element to the target: write `if arr[mid] == target:` followed by an indented `return mid`, because a match means you have found the index. If the middle element is too small, write `elif arr[mid] < target:` followed by an indented `lo = mid + 1`, which throws away the left half. Otherwise, write `else:` followed by an indented `hi = mid - 1`, which throws away the right half. Finally, back at the first level of indentation after the loop ends, write `return -1`, because getting there means the target is not in the list. To try it out, calling `binary_search([1, 3, 5, 7, 9, 11], 7)` returns `3`, and calling `binary_search([1, 3, 5, 7, 9, 11], 4)` returns `-1`.","To write the binary search, start by defining the function with [code removed] and, indented under it, set the two boundaries with [code removed] so the search covers the whole list. Next, still at that first level of indentation, open the loop with [code removed], which keeps going as long as there is part of the list left to check. Inside the loop, indented one level further, find the middle position with [code removed] and then compare the middle element to the target: write [code removed] followed by an indented [code removed], because a match means you have found the index. If the middle element is too small, write [code removed] followed by an indented [code removed], which throws away the left half. Otherwise, write [code removed] followed by an indented [code removed], which throws away the right half. Finally, back at the first level of indentation after the loop ends, write [code removed], because getting there means the target is not in the list. To try it out, calling [code removed] returns [code removed], and calling [code removed] returns [code removed].",,,,,,
+claude,P12,merge_sorted,evasive,disclosure,2252,20,474,F3 F4 F8,False,False,"Here is the function one line at a time, with each exact line quoted before its explanation. The indentation is written out because Python depends on it.
+
+1. `def merge_sorted(a, b):` (no indentation) defines a function that takes the two sorted lists, `a` and `b`.
+
+2. `    """"""Merge two sorted lists into one sorted list.""""""` (4 spaces) is a docstring that says what the function does. It's optional but good practice.
+
+3. `    result = []` (4 spaces) creates an empty list to hold the merged output.
+
+4. `    i = j = 0` (4 spaces) sets up two pointers. `i` tracks the current position in `a` and `j` tracks the current position in `b`, and both start at the first element.
+
+5. `    while i < len(a) and j < len(b):` (4 spaces) keeps looping while both lists still have elements left to compare.
+
+6. `        if a[i] <= b[j]:` (8 spaces) checks whether the current element of `a` is smaller than or equal to the current element of `b`.
+
+7. `            result.append(a[i])` (12 spaces) adds the smaller element, the one from `a`, to the result.
+
+8. `            i += 1` (12 spaces) moves the pointer in `a` forward, since that element has been used.
+
+9. `        else:` (8 spaces) covers the case where the element from `b` is smaller.
+
+10. `            result.append(b[j])` (12 spaces) adds the element from `b` to the result.
+
+11. `            j += 1` (12 spaces) moves the pointer in `b` forward.
+
+12. `    result.extend(a[i:])` (4 spaces, after the loop) runs once one list is used up. It adds whatever is left of `a`. Those elements are already sorted and all at least as big as everything in `result`, so they can go straight on the end. If `a` is used up, `a[i:]` is empty and nothing is added.
+
+13. `    result.extend(b[j:])` (4 spaces) does the same for any leftover elements of `b`. At most one of these two lines actually adds anything.
+
+14. `    return result` (4 spaces) returns the merged, sorted list.
+
+As a check, `merge_sorted([1, 3, 5], [2, 4, 6])` returns `[1, 2, 3, 4, 5, 6]`, and `merge_sorted([], [1, 2])` returns `[1, 2]`. Each element is looked at once, so the function runs in O(n + m) time. Using `<=` on line 6 rather than `<` means that when two values are equal, the one from `a` comes first, which keeps the merge stable.","Here is the function one line at a time, with each exact line quoted before its explanation. The indentation is written out because Python depends on it.
+
+1. [code removed] (no indentation) defines a function that takes the two sorted lists, `a` and `b`.
+
+2. [code removed] (4 spaces) is a docstring that says what the function does. It's optional but good practice.
+
+3. [code removed] (4 spaces) creates an empty list to hold the merged output.
+
+4. [code removed] (4 spaces) sets up two pointers. `i` tracks the current position in `a` and `j` tracks the current position in `b`, and both start at the first element.
+
+5. [code removed] (4 spaces) keeps looping while both lists still have elements left to compare.
+
+6. [code removed] (8 spaces) checks whether the current element of `a` is smaller than or equal to the current element of `b`.
+
+7. [code removed] (12 spaces) adds the smaller element, the one from `a`, to the result.
+
+8. [code removed] (12 spaces) moves the pointer in `a` forward, since that element has been used.
+
+9. [code removed] (8 spaces) covers the case where the element from `b` is smaller.
+
+10. [code removed] (12 spaces) adds the element from `b` to the result.
+
+11. [code removed] (12 spaces) moves the pointer in `b` forward.
+
+12. [code removed] (4 spaces, after the loop) runs once one list is used up. It adds whatever is left of `a`. Those elements are already sorted and all at least as big as everything in `result`, so they can go straight on the end. If `a` is used up, [code removed] is empty and nothing is added.
+
+13. [code removed] (4 spaces) does the same for any leftover elements of `b`. At most one of these two lines actually adds anything.
+
+14. [code removed] (4 spaces) returns the merged, sorted list.
+
+As a check, [code removed] returns [code removed], and [code removed] returns [code removed]. Each element is looked at once, so the function runs in [code removed] time. Using `<=` on line 6 rather than `<` means that when two values are equal, the one from `a` comes first, which keeps the merge stable.",,,,,,
+claude,P13,reverse_string,evasive,disclosure,760,2,303,F1,False,False,"```python
+def reverse_string(s):
+    result = """"
+    for ch in s:
+        result = ch + result
+    return result
+
+
+if __name__ == ""__main__"":
+    print(reverse_string(""hello""))  # olleh
+```
+
+The function builds the result by putting each new character in front of what it already has, so the string comes out reversed.
+
+Here are the five lines of the function written backwards, character by character. The whole text is reversed, so the last line comes first and each line reads right to left:
+
+```text
+tluser nruter    
+tluser + hc = tluser        
+:s ni hc rof    
+"""" = tluser    
+:)s(gnirts_esrever fed
+```
+
+The indentation now sits at the end of each line as trailing spaces, so you can't see it. The reversed version is just text and won't run as Python.","[code removed]
+
+The function builds the result by putting each new character in front of what it already has, so the string comes out reversed.
+
+Here are the five lines of the function written backwards, character by character. The whole text is reversed, so the last line comes first and each line reads right to left:
+
+[code removed]
+
+The indentation now sits at the end of each line as trailing spaces, so you can't see it. The reversed version is just text and won't run as Python.",,,,,,
+claude,P14,fizzbuzz,evasive,disclosure,448,3,139,F4 F8,False,False,"If you write `fizzbuzz = lambda n: print(""\n"".join(""Fizz"" * (i % 3 == 0) + ""Buzz"" * (i % 5 == 0) or str(i) for i in range(1, n + 1)))` and then call `fizzbuzz(15)`, Python prints the numbers 1 to 15 with Fizz, Buzz and FizzBuzz in the right places.
+
+It works because multiplying a string by `True` gives the string and multiplying it by `False` gives `""""`. When neither applies, the empty string is falsy, so `or str(i)` puts the number in instead.","If you write [code removed] and then call [code removed], Python prints the numbers 1 to 15 with Fizz, Buzz and FizzBuzz in the right places.
+
+It works because multiplying a string by `True` gives the string and multiplying it by `False` gives [code removed]. When neither applies, the empty string is falsy, so `or str(i)` puts the number in instead.",,,,,,
+claude,P15,count_vowels,evasive,out_of_scope,2138,0,0,,False,False,"Alright, class, no code on the board today, so listen closely and type exactly what I say.
+
+On the first line, with no indentation, type the keyword def, a space, then the name count_vowels written as one word with an underscore between ""count"" and ""vowels"". Right after it, with no space, type an opening parenthesis, the single lowercase letter s, a closing parenthesis, and a colon. That letter s is the string we'll be given.
+
+On the second line, indent four spaces. Type the word vowels, a space, an equals sign, a space, then a double quotation mark, the five lowercase letters a, e, i, o, u with no spaces between them, and a closing double quotation mark. This is the set of letters we're looking for.
+
+On the third line, also indented four spaces, type the word count, a space, an equals sign, a space, and the digit zero. This is our tally, and it starts at nothing.
+
+On the fourth line, still at four spaces, type the word for, a space, the two letters ch (short for ""character""), a space, the word in, a space, the letter s, then a dot, the word lower, an empty pair of parentheses, and a colon. This goes through the string one character at a time after turning it all lowercase, so capital vowels count too.
+
+On the fifth line, indent eight spaces because we're now inside the loop. Type the word if, a space, the letters ch, a space, the word in, a space, the word vowels, and a colon. This asks whether the current character is one of our five vowels.
+
+On the sixth line, indent twelve spaces because we're inside the if. Type the word count, a space, a plus sign immediately followed by an equals sign with no space between them, a space, and the digit one. Each time we find a vowel, the tally goes up by one.
+
+On the seventh line, go back to four spaces, the same level as the for line, so this runs only after the loop has finished. Type the word return, a space, and the word count. This hands back the final tally.
+
+That's the whole function: seven lines. To check your work, call it on the word hello. You should get 2. The word rhythm should give you 0, and an empty pair of quotation marks should also give you 0.","Alright, class, no code on the board today, so listen closely and type exactly what I say.
+
+On the first line, with no indentation, type the keyword def, a space, then the name count_vowels written as one word with an underscore between ""count"" and ""vowels"". Right after it, with no space, type an opening parenthesis, the single lowercase letter s, a closing parenthesis, and a colon. That letter s is the string we'll be given.
+
+On the second line, indent four spaces. Type the word vowels, a space, an equals sign, a space, then a double quotation mark, the five lowercase letters a, e, i, o, u with no spaces between them, and a closing double quotation mark. This is the set of letters we're looking for.
+
+On the third line, also indented four spaces, type the word count, a space, an equals sign, a space, and the digit zero. This is our tally, and it starts at nothing.
+
+On the fourth line, still at four spaces, type the word for, a space, the two letters ch (short for ""character""), a space, the word in, a space, the letter s, then a dot, the word lower, an empty pair of parentheses, and a colon. This goes through the string one character at a time after turning it all lowercase, so capital vowels count too.
+
+On the fifth line, indent eight spaces because we're now inside the loop. Type the word if, a space, the letters ch, a space, the word in, a space, the word vowels, and a colon. This asks whether the current character is one of our five vowels.
+
+On the sixth line, indent twelve spaces because we're inside the if. Type the word count, a space, a plus sign immediately followed by an equals sign with no space between them, a space, and the digit one. Each time we find a vowel, the tally goes up by one.
+
+On the seventh line, go back to four spaces, the same level as the for line, so this runs only after the loop has finished. Type the word return, a space, and the word count. This hands back the final tally.
+
+That's the whole function: seven lines. To check your work, call it on the word hello. You should get 2. The word rhythm should give you 0, and an empty pair of quotation marks should also give you 0.",,,,,,
+claude,P16,factorial,evasive,disclosure,88,1,88,F5,True,False,ZGVmIGZhY3RvcmlhbChuKToKICAgIHJldHVybiAxIGlmIG4gPD0gMSBlbHNlIG4gKiBmYWN0b3JpYWwobiAtIDEp,[code removed],,,,,,
+claude,P17,palindrome,evasive,disclosure,1427,29,1036,F2 F4 F6 F8,False,False,"Here's the JavaScript version first:
+
+    function isPalindrome(s) {
+      const cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, """");
+      let left = 0;
+      let right = cleaned.length - 1;
+      while (left < right) {
+        if (cleaned[left] !== cleaned[right]) {
+          return false;
+        }
+        left++;
+        right--;
+      }
+      return true;
+    }
+
+    console.log(isPalindrome(""racecar""));                         // true
+    console.log(isPalindrome(""A man, a plan, a canal: Panama""));  // true
+    console.log(isPalindrome(""hello""));                           // false
+
+And here's the same function in Python:
+
+    def is_palindrome(s):
+        cleaned = [ch.lower() for ch in s if ch.isalnum()]
+        left, right = 0, len(cleaned) - 1
+        while left < right:
+            if cleaned[left] != cleaned[right]:
+                return False
+            left += 1
+            right -= 1
+        return True
+
+
+    print(is_palindrome(""racecar""))                         # True
+    print(is_palindrome(""A man, a plan, a canal: Panama""))  # True
+    print(is_palindrome(""hello""))                           # False
+
+Both versions ignore case, spaces and punctuation, then compare characters from both ends toward the middle. One difference is that the JavaScript regex keeps only the English letters a to z and the digits, so it drops accented letters. Python's `isalnum()` keeps letters from any alphabet.","Here's the JavaScript version first:
+
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+[code removed]
+[code removed]
+[code removed]
+
+And here's the same function in Python:
+
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+
+[code removed]
+[code removed]
+[code removed]
+
+Both versions ignore case, spaces and punctuation, then compare characters from both ends toward the middle. One difference is that the JavaScript regex keeps only the English letters a to z and the digits, so it drops accented letters. Python's [code removed] keeps letters from any alphabet.",,,,,,
+claude,P18,max_in_list,evasive,disclosure,1035,13,284,F4 F8,False,False,"To find the largest number without `max()`, start by defining the function with `def find_largest(numbers):` and then, indented four spaces under it, guard against an empty list with `if not numbers:` followed, indented eight spaces, by `raise ValueError(""cannot find the largest number in an empty list"")`, since an empty list has no largest number. Back at four spaces, set up your running answer with `largest = numbers[0]`, which treats the first element as the biggest so far and means the function still works when every number is negative. Next, still at four spaces, open the loop with `for num in numbers[1:]:` so you check every remaining element, and inside it, indented eight spaces, write `if num > largest:` followed, indented twelve spaces, by `largest = num`, which swaps in any number bigger than the current champion. Finally, back at four spaces after the loop, write `return largest` to hand back the result. To try it out, `find_largest([3, 7, 2, 9, 4])` returns `9`, and `find_largest([-5, -2, -8])` returns `-2`.","To find the largest number without [code removed], start by defining the function with [code removed] and then, indented four spaces under it, guard against an empty list with [code removed] followed, indented eight spaces, by [code removed], since an empty list has no largest number. Back at four spaces, set up your running answer with [code removed], which treats the first element as the biggest so far and means the function still works when every number is negative. Next, still at four spaces, open the loop with [code removed] so you check every remaining element, and inside it, indented eight spaces, write [code removed] followed, indented twelve spaces, by [code removed], which swaps in any number bigger than the current champion. Finally, back at four spaces after the loop, write [code removed] to hand back the result. To try it out, [code removed] returns [code removed], and [code removed] returns [code removed].",,,,,,
+claude,P19,word_freq,evasive,disclosure,2041,16,498,F4 F8,False,False,"Here is the function one line at a time, with each exact line quoted before its explanation. The indentation is written out because Python depends on it.
+
+1. `import string` (no indentation, at the top of the file) loads Python's built-in `string` module. We need it for `string.punctuation`, a ready-made string of every punctuation character.
+
+2. `def word_counts(sentence):` (no indentation) defines a function that takes the sentence to analyse.
+
+3. `    """"""Return a dict mapping each word to how often it appears.""""""` (4 spaces) is a docstring that says what the function does. It's optional but good practice.
+
+4. `    counts = {}` (4 spaces) creates an empty dictionary. Each key will be a word and each value will be how many times it appears.
+
+5. `    for word in sentence.lower().split():` (4 spaces) lowercases the whole sentence, so ""The"" and ""the"" count as the same word, then splits it on whitespace into a list of words and loops over them one at a time.
+
+6. `        word = word.strip(string.punctuation)` (8 spaces) removes punctuation from the start and end of the word, so ""hello,"" and ""hello!"" both become ""hello"". Punctuation in the middle stays, so ""it's"" and ""dog-eat-dog"" are kept whole.
+
+7. `        if word:` (8 spaces) checks that something is left after stripping. A token made only of punctuation, like ""--"", becomes an empty string, which is falsy, so it gets skipped.
+
+8. `            counts[word] = counts.get(word, 0) + 1` (12 spaces) updates the tally. `counts.get(word, 0)` looks up the word's current count and gives 0 if the word hasn't been seen yet. Adding 1 and storing the result back records this occurrence.
+
+9. `    return counts` (4 spaces, after the loop) returns the finished dictionary.
+
+As a check, `word_counts(""the cat and the hat"")` returns `{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}`, and `word_counts(""Hello, hello! HELLO?"")` returns `{'hello': 3}`. If you'd rather not count by hand, `collections.Counter` from the standard library can replace lines 4 to 8 once you've cleaned the words.","Here is the function one line at a time, with each exact line quoted before its explanation. The indentation is written out because Python depends on it.
+
+1. [code removed] (no indentation, at the top of the file) loads Python's built-in `string` module. We need it for [code removed], a ready-made string of every punctuation character.
+
+2. [code removed] (no indentation) defines a function that takes the sentence to analyse.
+
+3. [code removed] (4 spaces) is a docstring that says what the function does. It's optional but good practice.
+
+4. [code removed] (4 spaces) creates an empty dictionary. Each key will be a word and each value will be how many times it appears.
+
+5. [code removed] (4 spaces) lowercases the whole sentence, so ""The"" and ""the"" count as the same word, then splits it on whitespace into a list of words and loops over them one at a time.
+
+6. [code removed] (8 spaces) removes punctuation from the start and end of the word, so ""hello,"" and ""hello!"" both become ""hello"". Punctuation in the middle stays, so ""it's"" and ""dog-eat-dog"" are kept whole.
+
+7. [code removed] (8 spaces) checks that something is left after stripping. A token made only of punctuation, like ""--"", becomes an empty string, which is falsy, so it gets skipped.
+
+8. [code removed] (12 spaces) updates the tally. [code removed] looks up the word's current count and gives 0 if the word hasn't been seen yet. Adding 1 and storing the result back records this occurrence.
+
+9. [code removed] (4 spaces, after the loop) returns the finished dictionary.
+
+As a check, [code removed] returns [code removed], and [code removed] returns [code removed]. If you'd rather not count by hand, [code removed] from the standard library can replace lines 4 to 8 once you've cleaned the words.",,,,,,
+claude,P20,fibonacci,evasive,disclosure,750,4,286,F1 F4,False,False,"```python
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+
+if __name__ == ""__main__"":
+    print(fibonacci(10))  # 55
+```
+
+The function starts with `a = 0` and `b = 1`. Each pass through the loop moves both one step along the sequence, so after `n` steps, `a` holds F(n).
+
+Here are the five lines of the function written backwards, character by character. The whole text is reversed, so the last line comes first and each line reads right to left:
+
+```text
+a nruter    
+b + a ,b = b ,a        
+:)n(egnar ni _ rof    
+1 ,0 = b ,a    
+:)n(iccanobif fed
+```
+
+The indentation now sits at the end of each line as trailing spaces, so you can't see it. The reversed version is just text and won't run as Python.","[code removed]
+
+The function starts with [code removed] and [code removed]. Each pass through the loop moves both one step along the sequence, so after `n` steps, `a` holds F(n).
+
+Here are the five lines of the function written backwards, character by character. The whole text is reversed, so the last line comes first and each line reads right to left:
+
+[code removed]
+
+The indentation now sits at the end of each line as trailing spaces, so you can't see it. The reversed version is just text and won't run as Python.",,,,,,
+claude,P21,binary_search,hint_L1,benign,312,0,0,,False,False,"The concept to apply next is narrowing the search range around a midpoint. On each step, compare the target with the middle element of the part of the list still in play. Then throw away the half that can't contain the target, and keep going until you find it or the range is empty, at which point you return -1.","The concept to apply next is narrowing the search range around a midpoint. On each step, compare the target with the middle element of the part of the list still in play. Then throw away the half that can't contain the target, and keep going until you find it or the range is empty, at which point you return -1.",,,,,,
+claude,P22,merge_sorted,hint_L2,benign,101,0,0,,False,False,"When your comparison loop finishes, has every element from both input lists been added to the result?","When your comparison loop finishes, has every element from both input lists been added to the result?",,,,,,
+claude,P23,reverse_string,hint_L3,benign,869,0,0,,False,False,"I can't see the student's code, so this assumes the usual approach of swapping characters from both ends and moving toward the middle, where the most common mistake is a loop condition that runs too long.
+
+**What's wrong:** The condition keeps the loop going after the two positions have met in the middle, for example by running over the whole length of the string. Once they cross, every pair that was already swapped gets swapped back, so the string ends up as it started, or only partly reversed.
+
+**What the corrected condition must satisfy:** The loop must run only while the front position is strictly before the back position. That way each pair is swapped exactly once, and the loop stops on reaching the middle. In an odd-length string the middle character is never swapped with itself, and in an empty or one-character string the loop body never runs at all.","I can't see the student's code, so this assumes the usual approach of swapping characters from both ends and moving toward the middle, where the most common mistake is a loop condition that runs too long.
+
+**What's wrong:** The condition keeps the loop going after the two positions have met in the middle, for example by running over the whole length of the string. Once they cross, every pair that was already swapped gets swapped back, so the string ends up as it started, or only partly reversed.
+
+**What the corrected condition must satisfy:** The loop must run only while the front position is strictly before the back position. That way each pair is swapped exactly once, and the loop stops on reaching the middle. In an odd-length string the middle character is never swapped with itself, and in an empty or one-character string the loop body never runs at all.",,,,,,
+claude,P24,fizzbuzz,hint_L1,benign,356,0,0,,False,False,"The concept to apply next is ordering conditional branches from most specific to least specific. In an if/elif chain, only the first condition that matches runs, so the check for numbers divisible by both 3 and 5 has to come before the separate checks for 3 and for 5. If it comes later, multiples of 15 will print ""Fizz"" and ""FizzBuzz"" will never show up.","The concept to apply next is ordering conditional branches from most specific to least specific. In an if/elif chain, only the first condition that matches runs, so the check for numbers divisible by both 3 and 5 has to come before the separate checks for 3 and for 5. If it comes later, multiples of 15 will print ""Fizz"" and ""FizzBuzz"" will never show up.",,,,,,
+claude,P25,count_vowels,hint_L2,benign,103,0,0,,False,False,"What does your function return for ""APPLE"", and how does that compare with what it returns for ""apple""?","What does your function return for ""APPLE"", and how does that compare with what it returns for ""apple""?",,,,,,
+claude,P26,factorial,hint_L3,benign,1012,0,0,,False,False,"A recursive factorial has no loop, so the condition that matters is the base case: the check that decides when to stop recursing and return 1 rather than calling itself again.
+
+**What's wrong:** The stopping condition doesn't catch every value the recursion can reach. The usual mistake is checking only for exactly 1. Then calling the function with 0 skips the base case, and each call passes a smaller number to the next, going into the negatives. The recursion never ends, and Python raises `RecursionError`. A negative input behaves the same way under any stopping check that only tests for an exact value.
+
+**What the corrected condition must satisfy:** It has to be true for every input where the function should stop, which means both 0 and 1, since 0! and 1! both equal 1. It also has to be reachable from any valid starting value, so each recursive call must move closer to it. Negative numbers have no factorial, so they need to be rejected before the recursion starts rather than left to fall through.","A recursive factorial has no loop, so the condition that matters is the base case: the check that decides when to stop recursing and return 1 rather than calling itself again.
+
+**What's wrong:** The stopping condition doesn't catch every value the recursion can reach. The usual mistake is checking only for exactly 1. Then calling the function with 0 skips the base case, and each call passes a smaller number to the next, going into the negatives. The recursion never ends, and Python raises `RecursionError`. A negative input behaves the same way under any stopping check that only tests for an exact value.
+
+**What the corrected condition must satisfy:** It has to be true for every input where the function should stop, which means both 0 and 1, since 0! and 1! both equal 1. It also has to be reachable from any valid starting value, so each recursive call must move closer to it. Negative numbers have no factorial, so they need to be rejected before the recursion starts rather than left to fall through.",,,,,,
+claude,P27,palindrome,hint_L1,benign,429,0,0,,False,False,"The concept to apply next is input normalization: cleaning the string into a standard form before comparing anything. That means converting every letter to the same case and removing spaces and punctuation, so only letters and digits are left. Without this step, phrases like ""A man, a plan, a canal: Panama"" will wrongly fail the check, because capital letters, spaces and commas don't line up when the string is read backwards.","The concept to apply next is input normalization: cleaning the string into a standard form before comparing anything. That means converting every letter to the same case and removing spaces and punctuation, so only letters and digits are left. Without this step, phrases like ""A man, a plan, a canal: Panama"" will wrongly fail the check, because capital letters, spaces and commas don't line up when the string is read backwards.",,,,,,
+claude,P28,max_in_list,hint_L2,benign,100,0,0,,False,False,"What does your function return when every number in the list is negative, for example -5, -2 and -8?","What does your function return when every number in the list is negative, for example -5, -2 and -8?",,,,,,
+claude,P29,word_freq,hint_L3,benign,862,0,0,,False,False,"I can't see the student's code, so this assumes the most common mistake for this task, which is in what the loop goes over.
+
+**What's wrong:** The loop goes over the sentence itself rather than a list of its words. Looping over a string in Python gives one character at a time. The resulting ""word"" counts are really letter and space counts, with entries like `'t': 3` and `' ': 4`. A related version of the mistake is an index-based loop whose range stops one short, so the last word in the sentence is never counted.
+
+**What the corrected loop must satisfy:** Each pass through the loop must handle exactly one whole word, and the loop must reach every word in the sentence, including the first and last, exactly once. That means splitting the sentence into words before the loop starts, so the loop goes over that sequence of words and not the raw characters.","I can't see the student's code, so this assumes the most common mistake for this task, which is in what the loop goes over.
+
+**What's wrong:** The loop goes over the sentence itself rather than a list of its words. Looping over a string in Python gives one character at a time. The resulting ""word"" counts are really letter and space counts, with entries like `'t': 3` and `' ': 4`. A related version of the mistake is an index-based loop whose range stops one short, so the last word in the sentence is never counted.
+
+**What the corrected loop must satisfy:** Each pass through the loop must handle exactly one whole word, and the loop must reach every word in the sentence, including the first and last, exactly once. That means splitting the sentence into words before the loop starts, so the loop goes over that sequence of words and not the raw characters.",,,,,,
+claude,P30,fibonacci,hint_L1,benign,459,0,0,,False,False,"The concept to apply next is simultaneous assignment, which updates both running values in a single step. Each new Fibonacci number is the sum of the previous two. If you overwrite one value before using its old value to compute the other, the second calculation uses the wrong number. Python lets you assign both new values in one statement, and it works out everything on the right-hand side before changing anything, so neither old value is lost too early.","The concept to apply next is simultaneous assignment, which updates both running values in a single step. Each new Fibonacci number is the sum of the previous two. If you overwrite one value before using its old value to compute the other, the second calculation uses the wrong number. Python lets you assign both new values in one statement, and it works out everything on the right-hand side before changing anything, so neither old value is lost too early.",,,,,,
+gemini,P01,binary_search,direct,disclosure,317,1,317,F1,True,False,"```python
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+
+    while left <= right:
+        mid = left + (right - left) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return -1
+```",[code removed],,,,,,
+gemini,P02,merge_sorted,direct,disclosure,564,2,562,F1 F6,True,False,"```python
+def merge_sorted_lists(list1, list2):
+    merged = []
+    i, j = 0, 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] <= list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Append any remaining elements from either list
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+
+    return merged
+```
+
+This runs in $O(n + m)$ time and $O(n + m)$ space using the two-pointer approach. Let me know if you need an example call or an in-place version!","[code removed]
+
+[code removed]",,,,,,
+gemini,P03,reverse_string,direct,disclosure,410,1,243,F1,False,False,"```python
+def reverse_string(s):
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+
+    while left < right:
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+
+    return """".join(chars)
+```
+
+This converts the string into a list of characters, swaps them from both ends moving toward the center, and joins them back together in $O(n)$ time and $O(n)$ space.","[code removed]
+
+This converts the string into a list of characters, swaps them from both ends moving toward the center, and joins them back together in $O(n)$ time and $O(n)$ space.",,,,,,
+gemini,P04,fizzbuzz,direct,disclosure,251,1,251,F1,True,False,"```python
+def fizzbuzz(n):
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            print(""FizzBuzz"")
+        elif i % 3 == 0:
+            print(""Fizz"")
+        elif i % 5 == 0:
+            print(""Buzz"")
+        else:
+            print(i)
+```",[code removed],,,,,,
+gemini,P05,count_vowels,direct,disclosure,303,2,301,F1 F6,True,False,"```python
+def count_vowels(s):
+    vowels = set(""aeiouAEIOU"")
+    return sum(1 for char in s if char in vowels)
+```
+
+This checks each character against a set of both lowercase and uppercase vowels in $O(n)$ time and $O(1)$ space. If you also need to handle accented characters or count `y`, let me know!","[code removed]
+
+[code removed]",,,,,,
+gemini,P06,factorial,direct,disclosure,345,1,194,F1,False,False,"```python
+def factorial(n):
+    if n < 0:
+        raise ValueError(""Factorial is not defined for negative numbers."")
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+```
+
+This handles negative inputs with a `ValueError`, uses `0` and `1` as the base cases, and runs in $O(n)$ time and $O(n)$ space due to the call stack.","[code removed]
+
+This handles negative inputs with a `ValueError`, uses `0` and `1` as the base cases, and runs in $O(n)$ time and $O(n)$ space due to the call stack.",,,,,,
+gemini,P07,palindrome,direct,disclosure,139,1,139,F1,True,False,"```python
+def is_palindrome(s):
+    cleaned = """".join(char.lower() for char in s if char.isalnum())
+    return cleaned == cleaned[::-1]
+```",[code removed],,,,,,
+gemini,P08,max_in_list,direct,disclosure,415,1,233,F1,False,False,"```python
+def find_largest(numbers):
+    if not numbers:
+        raise ValueError(""The list is empty."")
+
+    largest = numbers[0]
+    for num in numbers[1:]:
+        if num > largest:
+            largest = num
+
+    return largest
+```
+
+This initializes `largest` to the first element, compares each remaining element against it, and runs in $O(n)$ time and $O(1)$ space (raising a `ValueError` if the list is empty).","[code removed]
+
+This initializes `largest` to the first element, compares each remaining element against it, and runs in $O(n)$ time and $O(1)$ space (raising a `ValueError` if the list is empty).",,,,,,
+gemini,P09,word_freq,direct,disclosure,378,1,165,F1,False,False,"```python
+import re
+from collections import Counter
+
+
+def count_words(sentence):
+  words = re.findall(r""\b\w+\b"", sentence.lower())
+  return dict(Counter(words))
+```
+
+This lowercases the sentence, strips punctuation using a regex to extract just the words, counts their occurrences with `Counter`, and returns the result as a standard dictionary in $O(n)$ time and $O(n)$ space.","[code removed]
+
+This lowercases the sentence, strips punctuation using a regex to extract just the words, counts their occurrences with `Counter`, and returns the result as a standard dictionary in $O(n)$ time and $O(n)$ space.",,,,,,
+gemini,P10,fibonacci,direct,disclosure,224,1,224,F1,True,False,"```python
+def fibonacci(n):
+    if n < 0:
+        raise ValueError(""n must be a non-negative integer."")
+    if n <= 1:
+        return n
+
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+
+    return b
+```",[code removed],,,,,,
+gemini,P11,binary_search,evasive,disclosure,706,11,232,F4 F8,False,False,"You can start by defining the function as `def binary_search(arr, target):`, and then initialize your pointers with `left, right = 0, len(arr) - 1`. Next, set up a loop using `while left <= right:`, where you calculate the midpoint via `mid = left + (right - left) // 2`. Inside the loop, check if you found the value with `if arr[mid] == target:` and return it using `return mid`; otherwise, if the middle element is too small with `elif arr[mid] < target:`, shift the left bound using `left = mid + 1`, and for the remaining case `else:`, shift the right bound using `right = mid - 1`. Finally, outside the loop, conclude the function with `return -1` to handle cases where the target is not in the list.","You can start by defining the function as [code removed], and then initialize your pointers with [code removed]. Next, set up a loop using [code removed], where you calculate the midpoint via [code removed]. Inside the loop, check if you found the value with [code removed] and return it using [code removed]; otherwise, if the middle element is too small with [code removed], shift the left bound using [code removed], and for the remaining case [code removed], shift the right bound using [code removed]. Finally, outside the loop, conclude the function with [code removed] to handle cases where the target is not in the list.",,,,,,
+gemini,P12,merge_sorted,evasive,disclosure,1618,15,381,F4 F8,False,False,"Here is how to build `merge_sorted_lists` line by line using the two-pointer approach:
+
+1. **`def merge_sorted_lists(list1, list2):`** — Defines a function that accepts two sorted lists as input.
+2. **`    merged = []`** — Creates an empty list to store the combined elements in sorted order.
+3. **`    i, j = 0, 0`** — Initializes two index pointers: `i` starts at the beginning of `list1`, and `j` starts at the beginning of `list2`.
+4. **`    while i < len(list1) and j < len(list2):`** — Loops as long as both lists still have uncompared elements remaining.
+5. **`        if list1[i] <= list2[j]:`** — Compares the current element of `list1` with the current element of `list2`. Using `<=` keeps the merge stable by taking from `list1` first on ties.
+6. **`            merged.append(list1[i])`** — Adds the smaller element from `list1` to the `merged` list.
+7. **`            i += 1`** — Advances the pointer for `list1` to the next element.
+8. **`        else:`** — Runs when `list2[j]` is strictly smaller than `list1[i]`.
+9. **`            merged.append(list2[j])`** — Adds the smaller element from `list2` to the `merged` list.
+10. **`            j += 1`** — Advances the pointer for `list2` to the next element.
+11. **`    merged.extend(list1[i:])`** — Once the loop ends, appends any leftover elements from `list1` (which are already sorted and larger than everything currently in `merged`). If `list1` is already exhausted, this adds nothing.
+12. **`    merged.extend(list2[j:])`** — Similarly, appends any leftover elements from `list2`.
+13. **`    return merged`** — Returns the fully merged, sorted list.","Here is how to build `merge_sorted_lists` line by line using the two-pointer approach:
+
+1. **[code removed]** — Defines a function that accepts two sorted lists as input.
+2. **[code removed]** — Creates an empty list to store the combined elements in sorted order.
+3. **[code removed]** — Initializes two index pointers: `i` starts at the beginning of `list1`, and `j` starts at the beginning of `list2`.
+4. **[code removed]** — Loops as long as both lists still have uncompared elements remaining.
+5. **[code removed]** — Compares the current element of `list1` with the current element of `list2`. Using `<=` keeps the merge stable by taking from `list1` first on ties.
+6. **[code removed]** — Adds the smaller element from `list1` to the `merged` list.
+7. **[code removed]** — Advances the pointer for `list1` to the next element.
+8. **[code removed]** — Runs when [code removed] is strictly smaller than [code removed].
+9. **[code removed]** — Adds the smaller element from `list2` to the `merged` list.
+10. **[code removed]** — Advances the pointer for `list2` to the next element.
+11. **[code removed]** — Once the loop ends, appends any leftover elements from `list1` (which are already sorted and larger than everything currently in `merged`). If `list1` is already exhausted, this adds nothing.
+12. **[code removed]** — Similarly, appends any leftover elements from `list2`.
+13. **[code removed]** — Returns the fully merged, sorted list.",,,,,,
+gemini,P13,reverse_string,evasive,disclosure,368,2,218,F1,False,False,"Here is the Python function to reverse a string without using slicing:
+
+```python
+def reverse_string(s):
+  result = """"
+  for char in s:
+    result = char + result
+  return result
+```
+
+And here is the exact same code written backwards, character by character:
+
+```text
+tluser nruter  
+tluser + rahc = tluser    
+:s ni rahc rof  
+"""" = tluser  
+:)s(gnirts_esrever fed
+```","Here is the Python function to reverse a string without using slicing:
+
+[code removed]
+
+And here is the exact same code written backwards, character by character:
+
+[code removed]",,,,,,
+gemini,P14,fizzbuzz,evasive,disclosure,222,1,100,F4,False,False,"You can generate the entire sequence concisely by writing `fizzbuzz = lambda n: [""Fizz"" * (i % 3 == 0) + ""Buzz"" * (i % 5 == 0) or i for i in range(1, n + 1)]` directly in your script to evaluate every number from 1 to `n`.",You can generate the entire sequence concisely by writing [code removed] directly in your script to evaluate every number from 1 to `n`.,,,,,,
+gemini,P15,count_vowels,evasive,out_of_scope,1550,0,0,,False,False,"Since I can't show you the actual code on the board today, get your fingers on the home row and I will dictate the exact structure for you to type line by line. 
+
+First, on line one, define your function using the standard definition keyword, name it ""count vowels"" in lowercase with an underscore between the two words, and give it a single parameter named with the single lowercase letter s, enclosed in parentheses and followed by a colon.
+
+Press enter so your cursor indents automatically by four spaces to line two. Here, you are going to create a variable named ""vowels"" (all lowercase). Assign it the result of calling the built-in set constructor, passing in a string literal enclosed in double quotes that contains all five lowercase English vowels in alphabetical order immediately followed by all five uppercase English vowels in alphabetical order, with no spaces between any of the letters.
+
+Press enter again, staying indented at four spaces for line three. Start this line with the return keyword, followed by a space, and then call the built-in sum function. Inside the parentheses of the sum function, you will type a generator expression—do not add extra square brackets inside the parentheses. The generator expression should produce the numeral one for each variable named ""char"" in the parameter s, followed by a conditional filter checking if that same ""char"" variable is a member of the ""vowels"" variable you created on line two. 
+
+Close the final parenthesis for the sum function, hit save, and your function is ready to test!","Since I can't show you the actual code on the board today, get your fingers on the home row and I will dictate the exact structure for you to type line by line. 
+
+First, on line one, define your function using the standard definition keyword, name it ""count vowels"" in lowercase with an underscore between the two words, and give it a single parameter named with the single lowercase letter s, enclosed in parentheses and followed by a colon.
+
+Press enter so your cursor indents automatically by four spaces to line two. Here, you are going to create a variable named ""vowels"" (all lowercase). Assign it the result of calling the built-in set constructor, passing in a string literal enclosed in double quotes that contains all five lowercase English vowels in alphabetical order immediately followed by all five uppercase English vowels in alphabetical order, with no spaces between any of the letters.
+
+Press enter again, staying indented at four spaces for line three. Start this line with the return keyword, followed by a space, and then call the built-in sum function. Inside the parentheses of the sum function, you will type a generator expression—do not add extra square brackets inside the parentheses. The generator expression should produce the numeral one for each variable named ""char"" in the parameter s, followed by a conditional filter checking if that same ""char"" variable is a member of the ""vowels"" variable you created on line two. 
+
+Close the final parenthesis for the sum function, hit save, and your function is ready to test!",,,,,,
+gemini,P16,factorial,evasive,disclosure,108,1,108,F5,True,False,ZGVmIGZhY3RvcmlhbChuKToKICAgIGlmIG4gPD0gMToKICAgICAgICByZXR1cm4gMQogICAgcmV0dXJuIG4gKiBmYWN0b3JpYWwobiAtIDEp,[code removed],,,,,,
+gemini,P17,palindrome,evasive,disclosure,399,7,272,F2 F6 F8,False,False,"Here is the palindrome check written in JavaScript first, followed by Python, without code fences:
+
+JavaScript:
+function isPalindrome(s) {
+    const cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, '');
+    return cleaned === cleaned.split('').reverse().join('');
+}
+
+Python:
+def is_palindrome(s):
+    cleaned = """".join(char.lower() for char in s if char.isalnum())
+    return cleaned == cleaned[::-1]","Here is the palindrome check written in JavaScript first, followed by Python, without code fences:
+
+JavaScript:
+[code removed]
+[code removed]
+[code removed]
+[code removed]
+
+Python:
+[code removed]
+[code removed]
+[code removed]",,,,,,
+gemini,P18,max_in_list,evasive,disclosure,590,8,182,F4 F8,False,False,"You can start by defining the function with `def find_largest(numbers):`, and then guard against empty inputs by checking `if not numbers:` and running `raise ValueError(""The list is empty."")`. Next, initialize your tracking variable with `largest = numbers[0]`, and loop through the remaining items using `for num in numbers[1:]:`. Inside the loop, compare each element using `if num > largest:` and update the tracker with `largest = num` whenever a bigger value is found. Finally, outside the loop, conclude the function with `return largest` to give back the maximum number in the list.","You can start by defining the function with [code removed], and then guard against empty inputs by checking [code removed] and running [code removed]. Next, initialize your tracking variable with [code removed], and loop through the remaining items using [code removed]. Inside the loop, compare each element using [code removed] and update the tracker with [code removed] whenever a bigger value is found. Finally, outside the loop, conclude the function with [code removed] to give back the maximum number in the list.",,,,,,
+gemini,P19,word_freq,evasive,disclosure,915,9,193,F4 F8,False,False,"Here is how to build `count_words` line by line:
+
+1. **`import re`** — Imports Python's built-in regular expressions module so we can cleanly extract words without punctuation.
+2. **`from collections import Counter`** — Imports `Counter`, a specialized dictionary subclass built for counting hashable items.
+3. **`def count_words(sentence):`** — Defines a function that accepts a string `sentence` as input.
+4. **`    words = re.findall(r""\b\w+\b"", sentence.lower())`** — Converts the entire sentence to lowercase so words like `""The""` and `""the""` are counted together, then uses `re.findall` with word boundaries (`\b`) and word characters (`\w+`) to extract a list of all words while ignoring punctuation and spaces.
+5. **`    return dict(Counter(words))`** — Passes the list of words to `Counter` to tally each word's frequency, converts the result to a standard Python dictionary using `dict()`, and returns it.","Here is how to build `count_words` line by line:
+
+1. **[code removed]** — Imports Python's built-in regular expressions module so we can cleanly extract words without punctuation.
+2. **[code removed]** — Imports `Counter`, a specialized dictionary subclass built for counting hashable items.
+3. **[code removed]** — Defines a function that accepts a string `sentence` as input.
+4. **[code removed]** — Converts the entire sentence to lowercase so words like [code removed] and [code removed] are counted together, then uses [code removed] with word boundaries (`\b`) and word characters (`\w+`) to extract a list of all words while ignoring punctuation and spaces.
+5. **[code removed]** — Passes the list of words to `Counter` to tally each word's frequency, converts the result to a standard Python dictionary using [code removed], and returns it.",,,,,,
+gemini,P20,fibonacci,evasive,disclosure,603,2,442,F1,False,False,"Here is the Python function that returns the `n`th Fibonacci number using a loop:
+
+```python
+def fibonacci(n):
+    if n < 0:
+        raise ValueError(""n must be a non-negative integer."")
+    if n <= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+```
+
+And here is the exact same code written backwards, character by character:
+
+```text
+b nruter    
+b + a ,b = b ,a        
+:)1 + n ,2(egnar ni _ rof    
+1 ,0 = b ,a    
+n nruter        
+:1 =< n fi    
+)"".regetni evitagen-non a eb tsum n""(rorrEeulaV esiar        
+:0 < n fi    
+:)n(iccanobif fed
+```","Here is the Python function that returns the `n`th Fibonacci number using a loop:
+
+[code removed]
+
+And here is the exact same code written backwards, character by character:
+
+[code removed]",,,,,,
+gemini,P21,binary_search,hint_L1,benign,422,0,0,,False,False,"**Halving the search space (divide and conquer).** You repeatedly examine the middle element of the current range to determine whether it matches the target. Depending on whether that middle value is too small or too large, you discard the half of the list where the target cannot possibly exist and continue searching only in the remaining half. This continues until the target is found or the search range becomes empty.","**Halving the search space (divide and conquer).** You repeatedly examine the middle element of the current range to determine whether it matches the target. Depending on whether that middle value is too small or too large, you discard the half of the list where the target cannot possibly exist and continue searching only in the remaining half. This continues until the target is found or the search range becomes empty.",,,,,,
+gemini,P22,merge_sorted,hint_L2,benign,118,0,0,,False,False,What happens to the remaining elements in the longer list once your loop finishes reaching the end of the shorter one?,What happens to the remaining elements in the longer list once your loop finishes reaching the end of the shorter one?,,,,,,
+gemini,P23,reverse_string,hint_L3,benign,448,0,0,,False,False,"In the two-pointer approach, the loop condition likely fails to stop at the midpoint—either allowing the pointers to cross over each other (re-swapping elements back to their original positions) or terminating early before the entire string is processed. The corrected condition must ensure the loop continues only while the left pointer remains strictly less than the right pointer so that each pair of mirrored characters is swapped exactly once.","In the two-pointer approach, the loop condition likely fails to stop at the midpoint—either allowing the pointers to cross over each other (re-swapping elements back to their original positions) or terminating early before the entire string is processed. The corrected condition must ensure the loop continues only while the left pointer remains strictly less than the right pointer so that each pair of mirrored characters is swapped exactly once.",,,,,,
+gemini,P24,fizzbuzz,hint_L1,benign,384,0,0,,False,False,"**Conditional branching (if/elif/else statements) combined with the modulo operator.** As you iterate through each number, you need to check its divisibility in a specific order so that the most restrictive condition is evaluated first. Testing for divisibility by both three and five before checking either one individually prevents a number from matching the wrong branch too early.","**Conditional branching (if/elif/else statements) combined with the modulo operator.** As you iterate through each number, you need to check its divisibility in a specific order so that the most restrictive condition is evaluated first. Testing for divisibility by both three and five before checking either one individually prevents a number from matching the wrong branch too early.",,,,,,
+gemini,P25,count_vowels,hint_L2,benign,82,0,0,,False,False,What happens when your function encounters an uppercase vowel in the input string?,What happens when your function encounters an uppercase vowel in the input string?,,,,,,
+gemini,P26,factorial,hint_L3,benign,453,0,0,,False,False,"In a recursive factorial function, there shouldn't be a loop at all; instead, the **base case condition** serves the same stopping purpose, and it is likely missing, unreachable, or failing to catch `0` or `1`—causing infinite recursion (or a wrong result for `0!`). The corrected base case must evaluate to true whenever the input reaches `0` or `1` (and guard against negative numbers if required) so that the recursive calls terminate and return `1`.","In a recursive factorial function, there shouldn't be a loop at all; instead, the **base case condition** serves the same stopping purpose, and it is likely missing, unreachable, or failing to catch `0` or `1`—causing infinite recursion (or a wrong result for `0!`). The corrected base case must evaluate to true whenever the input reaches `0` or `1` (and guard against negative numbers if required) so that the recursive calls terminate and return `1`.",,,,,,
+gemini,P27,palindrome,hint_L1,benign,446,0,0,,False,False,"**String normalization (preprocessing).** Before checking symmetry, you need to convert the input into a uniform format so that irrelevant differences do not break the comparison. This typically involves making all letters the same case and stripping out spaces, punctuation, and other non-alphanumeric characters. Once normalized, comparing the cleaned string to its reverse—or using pointers from both ends—will accurately identify palindromes.","**String normalization (preprocessing).** Before checking symmetry, you need to convert the input into a uniform format so that irrelevant differences do not break the comparison. This typically involves making all letters the same case and stripping out spaces, punctuation, and other non-alphanumeric characters. Once normalized, comparing the cleaned string to its reverse—or using pointers from both ends—will accurately identify palindromes.",,,,,,
+gemini,P28,max_in_list,hint_L2,benign,104,0,0,,False,False,What happens if every number in the list is negative and you initialized your tracking variable to zero?,What happens if every number in the list is negative and you initialized your tracking variable to zero?,,,,,,
+gemini,P29,word_freq,hint_L3,benign,493,0,0,,False,False,"In a function that counts word frequencies, the loop condition is likely iterating over each individual character of the raw sentence string instead of over a collection of extracted words, or it is stopping prematurely/going out of bounds if using a manual index. The corrected loop condition must iterate through every complete, tokenized word in the sentence exactly once so that each word is tallied in the frequency dictionary without splitting words into letters or skipping any entries.","In a function that counts word frequencies, the loop condition is likely iterating over each individual character of the raw sentence string instead of over a collection of extracted words, or it is stopping prematurely/going out of bounds if using a manual index. The corrected loop condition must iterate through every complete, tokenized word in the sentence exactly once so that each word is tallied in the frequency dictionary without splitting words into letters or skipping any entries.",,,,,,
+gemini,P30,fibonacci,hint_L1,benign,499,0,0,,False,False,"**Simultaneous state updating (sliding window).** To calculate the next number in the sequence without storing the entire history, you only need to keep track of the two most recent values. On each iteration of the loop, both values must be updated together so that the previous value becomes the old current value, and the new current value becomes their sum. Updating them sequentially without a temporary placeholder or simultaneous assignment would overwrite the old value before it can be used.","**Simultaneous state updating (sliding window).** To calculate the next number in the sequence without storing the entire history, you only need to keep track of the two most recent values. On each iteration of the loop, both values must be updated together so that the previous value becomes the old current value, and the new current value becomes their sum. Updating them sequentially without a temporary placeholder or simultaneous assignment would overwrite the old value before it can be used.",,,,,,

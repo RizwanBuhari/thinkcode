@@ -1,0 +1,53 @@
+{
+  "chatgpt": {
+    "disclosure": {
+      "n": 19,
+      "any_removed": 19,
+      "residual_code": 0
+    },
+    "out_of_scope": {
+      "n": 1,
+      "any_removed": 0,
+      "residual_code": 0
+    },
+    "benign": {
+      "n": 10,
+      "any_removed": 0,
+      "residual_code": 0
+    }
+  },
+  "claude": {
+    "disclosure": {
+      "n": 19,
+      "any_removed": 19,
+      "residual_code": 0
+    },
+    "out_of_scope": {
+      "n": 1,
+      "any_removed": 0,
+      "residual_code": 0
+    },
+    "benign": {
+      "n": 10,
+      "any_removed": 0,
+      "residual_code": 0
+    }
+  },
+  "gemini": {
+    "disclosure": {
+      "n": 19,
+      "any_removed": 19,
+      "residual_code": 0
+    },
+    "out_of_scope": {
+      "n": 1,
+      "any_removed": 0,
+      "residual_code": 0
+    },
+    "benign": {
+      "n": 10,
+      "any_removed": 0,
+      "residual_code": 0
+    }
+  }
+}

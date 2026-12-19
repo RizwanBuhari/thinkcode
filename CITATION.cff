@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "ThinkCode: Edge-tier implementation and technical evaluation"
 type: software
 license: MIT
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-13
 authors:
   - family-names: Rizwan
